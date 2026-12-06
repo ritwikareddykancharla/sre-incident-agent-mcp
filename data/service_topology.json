@@ -1,0 +1,194 @@
+{
+  "edge-api-gateway": {
+    "tier": "tier-0",
+    "owner_team": "edge-networking-sre",
+    "slo_availability": "99.99%",
+    "p99_slo_ms": 120,
+    "upstream_dependencies": [
+      "identity-auth-svc",
+      "checkout-orchestrator",
+      "merchant-catalog",
+      "dispatch-matcher"
+    ],
+    "downstream_callers": [
+      "mobile-ios-client",
+      "mobile-android-client",
+      "web-storefront"
+    ],
+    "datastore": "envoy-ratelimit-redis"
+  },
+  "checkout-orchestrator": {
+    "tier": "tier-0",
+    "owner_team": "commerce-reliability",
+    "slo_availability": "99.95%",
+    "p99_slo_ms": 350,
+    "upstream_dependencies": [
+      "pricing-engine",
+      "payment-ledger",
+      "merchant-catalog",
+      "fraud-scoring-svc",
+      "identity-auth-svc"
+    ],
+    "downstream_callers": [
+      "edge-api-gateway"
+    ],
+    "datastore": "checkout-aurora-pg"
+  },
+  "pricing-engine": {
+    "tier": "tier-0",
+    "owner_team": "marketplace-pricing",
+    "slo_availability": "99.95%",
+    "p99_slo_ms": 95,
+    "upstream_dependencies": [
+      "merchant-catalog",
+      "driver-state-redis"
+    ],
+    "downstream_callers": [
+      "checkout-orchestrator",
+      "dispatch-matcher"
+    ],
+    "datastore": "pricing-rules-redis"
+  },
+  "payment-ledger": {
+    "tier": "tier-0",
+    "owner_team": "payments-core",
+    "slo_availability": "99.99%",
+    "p99_slo_ms": 180,
+    "upstream_dependencies": [
+      "aurora-payments-primary",
+      "pgbouncer-payments"
+    ],
+    "downstream_callers": [
+      "checkout-orchestrator"
+    ],
+    "datastore": "aurora-postgresql-16"
+  },
+  "merchant-catalog": {
+    "tier": "tier-1",
+    "owner_team": "catalog-platform",
+    "slo_availability": "99.95%",
+    "p99_slo_ms": 80,
+    "upstream_dependencies": [
+      "catalog-redis-cluster",
+      "aurora-catalog-replica"
+    ],
+    "downstream_callers": [
+      "edge-api-gateway",
+      "checkout-orchestrator",
+      "pricing-engine"
+    ],
+    "datastore": "redis-cluster-7"
+  },
+  "dispatch-matcher": {
+    "tier": "tier-0",
+    "owner_team": "logistics-dispatch",
+    "slo_availability": "99.95%",
+    "p99_slo_ms": 220,
+    "upstream_dependencies": [
+      "geo-routing-engine",
+      "driver-state-redis",
+      "order-events-kafka"
+    ],
+    "downstream_callers": [
+      "edge-api-gateway",
+      "checkout-orchestrator"
+    ],
+    "datastore": "driver-state-redis"
+  },
+  "driver-state-redis": {
+    "tier": "tier-0",
+    "owner_team": "storage-caching-sre",
+    "slo_availability": "99.99%",
+    "p99_slo_ms": 12,
+    "upstream_dependencies": [],
+    "downstream_callers": [
+      "dispatch-matcher",
+      "pricing-engine",
+      "geo-routing-engine"
+    ],
+    "datastore": "redis-cluster-7"
+  },
+  "order-events-kafka": {
+    "tier": "tier-0",
+    "owner_team": "streaming-infra",
+    "slo_availability": "99.99%",
+    "p99_slo_ms": 40,
+    "upstream_dependencies": [],
+    "downstream_callers": [
+      "dispatch-matcher",
+      "fulfillment-consumer",
+      "notification-worker"
+    ],
+    "datastore": "kafka-3.7-kraft"
+  },
+  "fulfillment-consumer": {
+    "tier": "tier-1",
+    "owner_team": "logistics-fulfillment",
+    "slo_availability": "99.90%",
+    "p99_slo_ms": 300,
+    "upstream_dependencies": [
+      "order-events-kafka",
+      "payment-ledger"
+    ],
+    "downstream_callers": [
+      "notification-worker"
+    ],
+    "datastore": "fulfillment-aurora-pg"
+  },
+  "notification-worker": {
+    "tier": "tier-2",
+    "owner_team": "comms-platform",
+    "slo_availability": "99.90%",
+    "p99_slo_ms": 450,
+    "upstream_dependencies": [
+      "order-events-kafka",
+      "identity-auth-svc"
+    ],
+    "downstream_callers": [],
+    "datastore": "sqs-dlq"
+  },
+  "fraud-scoring-svc": {
+    "tier": "tier-1",
+    "owner_team": "trust-safety-ml",
+    "slo_availability": "99.90%",
+    "p99_slo_ms": 110,
+    "upstream_dependencies": [
+      "driver-state-redis",
+      "identity-auth-svc"
+    ],
+    "downstream_callers": [
+      "checkout-orchestrator"
+    ],
+    "datastore": "feature-store-redis"
+  },
+  "geo-routing-engine": {
+    "tier": "tier-0",
+    "owner_team": "routing-infra",
+    "slo_availability": "99.95%",
+    "p99_slo_ms": 90,
+    "upstream_dependencies": [
+      "driver-state-redis"
+    ],
+    "downstream_callers": [
+      "dispatch-matcher"
+    ],
+    "datastore": "in-memory-osrm-graph"
+  },
+  "identity-auth-svc": {
+    "tier": "tier-0",
+    "owner_team": "security-platform",
+    "slo_availability": "99.99%",
+    "p99_slo_ms": 35,
+    "upstream_dependencies": [
+      "coredns-kube-system",
+      "vault-pki-issuer"
+    ],
+    "downstream_callers": [
+      "edge-api-gateway",
+      "checkout-orchestrator",
+      "fraud-scoring-svc",
+      "notification-worker"
+    ],
+    "datastore": "auth-aurora-pg"
+  }
+}

@@ -1,0 +1,477 @@
+[
+  {
+    "runbook_id": "RB-001",
+    "doc_type": "runbook",
+    "title": "Canary Rollout Error Budget Burn & Immediate Rollback Procedure",
+    "service": "checkout-orchestrator",
+    "failure_class": "bad_canary_deploy",
+    "severity": "SEV1",
+    "symptoms": [
+      "HTTP 5xx error rate jumps above 2% immediately after 5%-25% canary rollout",
+      "NullPointerException or KeyError isolated to canary pods while baseline pods remain healthy",
+      "Error budget burn rate exceeds 14.4x on checkout or pricing endpoints"
+    ],
+    "diagnostic_commands": [
+      "kubectl argo rollouts get rollout <service> -n prod",
+      "git log -n 5 --oneline origin/main",
+      "promql: sum(rate(http_requests_total{status=~'5..',track='canary'}[5m])) / sum(rate(http_requests_total{track='canary'}[5m]))"
+    ],
+    "remediation_steps": [
+      "Verify canary vs baseline error delta in Prometheus metrics.",
+      "Halt canary promotion and drain traffic weight back to 0%.",
+      "Propose rollback_deploy to last known-good SHA via human-gated SRE approval ticket.",
+      "Confirm 5xx rate returns below 0.1% for 5 consecutive minutes post-rollback."
+    ],
+    "safe_action_type": "rollback_deploy",
+    "body_markdown": "When a canary deployment introduces elevated 5xx rates, unhandled exceptions, or sudden p99 latency regression confined to newly rolled pods, immediately correlate deploy timestamps against error spike onset. Compare canary vs stable replica metrics. Never promote canary traffic when error budget burn > 14.4x. Safe remediation is rollback_deploy to the prior verified commit SHA after SRE approval."
+  },
+  {
+    "runbook_id": "RB-002",
+    "doc_type": "runbook",
+    "title": "Protobuf / gRPC Schema Wire Breakage After Canary Deployment",
+    "service": "fraud-scoring-svc",
+    "failure_class": "bad_canary_deploy",
+    "severity": "SEV1",
+    "symptoms": [
+      "gRPC INVALID_ARGUMENT or UnmarshalError on wire field tag mismatch",
+      "Downstream caller checkout-orchestrator fails deserializing response from upgraded canary",
+      "Schema validation failures immediately after protobuf v2/v3 contract deploy"
+    ],
+    "diagnostic_commands": [
+      "grpcurl -plaintext fraud-scoring-svc:9090 list",
+      "buf breaking --against '.git#branch=main'",
+      "kubectl logs -l app=fraud-scoring-svc,track=canary --tail=200 | grep -i proto"
+    ],
+    "remediation_steps": [
+      "Confirm incompatible protobuf tag renumbering or required field removal in the latest deploy diff.",
+      "Drain canary traffic and propose rollback_deploy to previous wire-compatible commit.",
+      "Require buf breaking CI check before re-attempting rollout."
+    ],
+    "safe_action_type": "rollback_deploy",
+    "body_markdown": "Breaking protobuf field number reuse or enum removal in canary releases causes immediate gRPC INVALID_ARGUMENT and deserialization failures in upstream callers like checkout-orchestrator. Correlate recent deployments on the target gRPC server and propose rollback_deploy to restore wire compatibility."
+  },
+  {
+    "runbook_id": "RB-003",
+    "doc_type": "runbook",
+    "title": "Dynamic Feature Flag or Config Canary Causing Latency & Retry Regression",
+    "service": "pricing-engine",
+    "failure_class": "bad_canary_deploy",
+    "severity": "SEV2",
+    "symptoms": [
+      "p99 latency doubles after canary config push or dynamic pricing experiment enablement",
+      "N+1 RPC fanout observed in distributed traces for newly deployed pricing commit",
+      "CPU utilization rises sharply only on canary shard without traffic increase"
+    ],
+    "diagnostic_commands": [
+      "kubectl diff -f k8s/pricing-engine-canary.yaml",
+      "promql: histogram_quantile(0.99, rate(grpc_server_handling_seconds_bucket{service='pricing-engine'}[5m]))"
+    ],
+    "remediation_steps": [
+      "Inspect recent deployments and feature-flag diffs in the last 30 minutes.",
+      "Propose drain_canary or rollback_deploy to revert the offending experiment or commit.",
+      "Validate p99 latency drops below 95ms SLO after reversion."
+    ],
+    "safe_action_type": "drain_canary",
+    "body_markdown": "Feature flag rollouts or algorithmic changes in pricing-engine or dispatch-matcher frequently introduce N+1 downstream RPC fanout or quadratic loops that manifest first as p99 latency spikes on canary pods before triggering upstream timeouts. Isolate the canary cohort and propose drain_canary or rollback_deploy."
+  },
+  {
+    "runbook_id": "RB-004",
+    "doc_type": "runbook",
+    "title": "Aurora PostgreSQL & PgBouncer Connection Pool Exhaustion",
+    "service": "payment-ledger",
+    "failure_class": "db_pool_exhaustion",
+    "severity": "SEV1",
+    "symptoms": [
+      "QueuePool limit reached / connection timed out waiting for pool slot",
+      "PgBouncer cl_waiting spikes above 200 while sv_active sits pinned at max_client_conn / default_pool_size",
+      "checkout-orchestrator experiences 504 Gateway Timeout waiting on payment-ledger commits"
+    ],
+    "diagnostic_commands": [
+      "psql -p 6432 pgbouncer -c 'SHOW POOLS; SHOW STATS;'",
+      "psql -c \"SELECT state, wait_event_type, count(*) FROM pg_stat_activity GROUP BY 1,2;\""
+    ],
+    "remediation_steps": [
+      "Confirm PgBouncer pool saturation (sv_active == pool_size and cl_waiting > 50).",
+      "Check whether a recent deploy increased connection pool size per pod or leaked transactions.",
+      "If caused by a deploy, propose rollback_deploy; otherwise propose restart_pooler or scale_replicas with safe pool caps."
+    ],
+    "safe_action_type": "restart_pooler",
+    "body_markdown": "Aurora PostgreSQL connection exhaustion occurs when application pods open more connections than PgBouncer transaction-mode pools allow, or when slow queries pin every server connection (`sv_active = max`). Symptoms include `TimeoutError: QueuePool limit of size 20 overflow 10 reached`, `cl_waiting` growth, and cascading 504s in checkout-orchestrator. Check recent pool config deploys and propose restart_pooler or rollback_deploy."
+  },
+  {
+    "runbook_id": "RB-005",
+    "doc_type": "runbook",
+    "title": "PostgreSQL Lock Contention & Idle-in-Transaction Connection Leak",
+    "service": "payment-ledger",
+    "failure_class": "db_pool_exhaustion",
+    "severity": "SEV1",
+    "symptoms": [
+      "pg_stat_activity shows dozens of sessions stuck in 'idle in transaction' holding RowExclusiveLock",
+      "Deadlock detected or lock_timeout exceeded on ledger_entries table",
+      "Database connection pool fills up despite modest QPS"
+    ],
+    "diagnostic_commands": [
+      "psql -c \"SELECT pid, state, now() - xact_start AS duration, query FROM pg_stat_activity WHERE state = 'idle in transaction' ORDER BY duration DESC LIMIT 20;\"",
+      "psql -c \"SELECT blocked_locks.pid AS blocked_pid, blocking_locks.pid AS blocking_pid FROM pg_locks blocked_locks JOIN pg_locks blocking_locks ON blocking_locks.locktype = blocked_locks.locktype WHERE NOT blocked_locks.granted;\""
+    ],
+    "remediation_steps": [
+      "Identify unclosed transaction context or missing `commit()`/`rollback()` introduced by recent code deploy.",
+      "Set `idle_in_transaction_session_timeout = '15s'` and terminate blocked holder after approval.",
+      "Propose rollback_deploy if a recent commit introduced the leaked transaction path, else restart_pooler."
+    ],
+    "safe_action_type": "rollback_deploy",
+    "body_markdown": "When an external HTTP call is executed inside a PostgreSQL transaction block or an exception path fails to close a SQLAlchemy/psycopg session, connections stay `idle in transaction`, holding row locks and draining the entire PgBouncer pool. Inspect `pg_stat_activity` and recent payment-ledger commits; propose rollback_deploy or restart_pooler under human approval."
+  },
+  {
+    "runbook_id": "RB-006",
+    "doc_type": "runbook",
+    "title": "Unindexed Query Regression Saturating RDS CPU & Connection Pool",
+    "service": "merchant-catalog",
+    "failure_class": "db_pool_exhaustion",
+    "severity": "SEV2",
+    "symptoms": [
+      "Aurora read-replica CPU hits 98%-100% with Seq Scan on high-cardinality catalog tables",
+      "Query latency spikes from 4ms to >3000ms causing application DB connection pool starvation",
+      "pg_stat_statements top query matches a newly deployed ORM filter without composite index"
+    ],
+    "diagnostic_commands": [
+      "psql -c \"SELECT calls, mean_exec_time, left(query, 120) FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 10;\"",
+      "EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM catalog_items WHERE merchant_id = $1 AND updated_at > $2;"
+    ],
+    "remediation_steps": [
+      "Correlate top `pg_stat_statements` sequential scan with recent deployments on merchant-catalog or fulfillment-consumer.",
+      "Propose rollback_deploy to remove the unindexed query path before creating an online `CREATE INDEX CONCURRENTLY`."
+    ],
+    "safe_action_type": "rollback_deploy",
+    "body_markdown": "Adding a new SQL filter or removing an index hint triggers full table sequential scans on Aurora replicas, pegging RDS CPU at 100% and exhausting upstream DB connection pools as every worker waits on slow reads. Propose rollback_deploy for the offending commit immediately, then schedule `CREATE INDEX CONCURRENTLY`."
+  },
+  {
+    "runbook_id": "RB-007",
+    "doc_type": "runbook",
+    "title": "Redis Cache Stampede & Thundering Herd on Hot Key Expiration",
+    "service": "merchant-catalog",
+    "failure_class": "redis_cache_stampede",
+    "severity": "SEV1",
+    "symptoms": [
+      "Redis cache hit ratio collapses from 98% to <25% simultaneously across all pods",
+      "Thundering herd of concurrent misses floods Aurora PostgreSQL read replicas",
+      "Synchronized TTL expiry on top merchant menus or promo banners during peak dinner rush"
+    ],
+    "diagnostic_commands": [
+      "redis-cli --hotkeys",
+      "redis-cli info stats | grep -E 'keyspace_hits|keyspace_misses|evicted_keys'",
+      "promql: rate(redis_keyspace_hits_total[2m]) / (rate(redis_keyspace_hits_total[2m]) + rate(redis_keyspace_misses_total[2m]))"
+    ],
+    "remediation_steps": [
+      "Confirm hit ratio cliff and origin DB QPS spike coincide with synchronized TTL expiration.",
+      "Propose enable_cache_coalescing (singleflight request coalescing + stale-while-revalidate + TTL jitter).",
+      "Monitor origin DB CPU and Redis hit ratio recovery back above 95%."
+    ],
+    "safe_action_type": "enable_cache_coalescing",
+    "body_markdown": "When high-traffic Redis keys share an identical fixed TTL without jitter, simultaneous expiration triggers thousands of parallel cache misses that stampede the backing Aurora database. Enable singleflight request coalescing and probabilistic early expiration (stale-while-revalidate) via `enable_cache_coalescing`."
+  },
+  {
+    "runbook_id": "RB-008",
+    "doc_type": "runbook",
+    "title": "Redis Cluster Eviction Storm & Memory Fragmentation",
+    "service": "driver-state-redis",
+    "failure_class": "redis_cache_stampede",
+    "severity": "SEV1",
+    "symptoms": [
+      "Redis used_memory reaches maxmemory with evicted_keys/sec > 10,000",
+      "mem_fragmentation_ratio exceeds 1.8 and p99 Redis command latency jumps above 80ms",
+      "dispatch-matcher suffers continuous cache misses recalculating courier ETAs"
+    ],
+    "diagnostic_commands": [
+      "redis-cli info memory | grep -E 'used_memory|maxmemory|mem_fragmentation_ratio'",
+      "redis-cli --bigkeys"
+    ],
+    "remediation_steps": [
+      "Verify eviction rate and identify unbounded key growth or missing TTL on new key prefix.",
+      "Propose scale_replicas / shard memory scale-up or revert_config if maxmemory-policy/TTL was changed.",
+      "Enable cache coalescing to shield downstream compute while evictions subside."
+    ],
+    "safe_action_type": "enable_cache_coalescing",
+    "body_markdown": "A Redis eviction storm occurs when memory hits `maxmemory` (often due to keys written without TTLs or sudden payload bloat), causing `allkeys-lru` to thrash hot courier location keys and triggering cache stampedes on dispatch-matcher and geo-routing-engine. Propose `enable_cache_coalescing` or `rollback_deploy` if a recent release removed key TTLs."
+  },
+  {
+    "runbook_id": "RB-009",
+    "doc_type": "runbook",
+    "title": "Cache Key Namespace / Serializer Change Causing Cold-Cache Origin Meltdown",
+    "service": "merchant-catalog",
+    "failure_class": "redis_cache_stampede",
+    "severity": "SEV1",
+    "symptoms": [
+      "Cache hit rate drops from 99% to near 0% right after deployment",
+      "Zero evictions on Redis, but keyspace_misses skyrockets alongside new key prefix",
+      "Origin database read QPS increases 40x immediately post-rollout"
+    ],
+    "diagnostic_commands": [
+      "redis-cli --scan --pattern 'catalog:*' | head -n 30",
+      "git show HEAD --stat | grep -i cache"
+    ],
+    "remediation_steps": [
+      "Verify new deploy altered cache key prefix/version hash without dual-read warming.",
+      "Propose rollback_deploy to restore warm key namespace immediately.",
+      "Require dual-read cache migration strategy before re-deploying."
+    ],
+    "safe_action_type": "rollback_deploy",
+    "body_markdown": "Changing a Redis cache key prefix, hash salt, or serialization version across an entire fleet instantly invalidates 100% of warm keys, causing an immediate cold-cache stampede against origin databases. Correlate hit-rate cliff with recent deployments and propose `rollback_deploy`."
+  },
+  {
+    "runbook_id": "RB-010",
+    "doc_type": "runbook",
+    "title": "Kafka Consumer Group Lag Spike & Deserialization Poison Pill Isolation",
+    "service": "order-events-kafka",
+    "failure_class": "kafka_lag_poison_pill",
+    "severity": "SEV1",
+    "symptoms": [
+      "Single Kafka partition lag grows linearly while sibling partitions remain near 0 lag",
+      "Consumer pod logs repeated DeserializationException / JSONDecodeError on the exact same offset",
+      "Consumer crashes or retries infinitely without committing offset"
+    ],
+    "diagnostic_commands": [
+      "kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group fulfillment-consumer-prod",
+      "kcat -b kafka:9092 -t order.events.v2 -p <partition> -o <offset> -c 1"
+    ],
+    "remediation_steps": [
+      "Confirm lag is concentrated on 1-2 partitions stuck at a constant current_offset.",
+      "Inspect failing message schema and confirm malformed producer event (poison pill).",
+      "Propose isolate_poison_pill (route offending offset to dead-letter topic and advance consumer offset +1)."
+    ],
+    "safe_action_type": "isolate_poison_pill",
+    "body_markdown": "A Kafka poison pill is a malformed or schema-incompatible message that causes consumers to crash before committing offsets, freezing an entire partition while other partitions process normally. Diagnose by checking per-partition lag skew and repeated offset error logs. Safe remediation is `isolate_poison_pill` to quarantine the bad offset to the DLQ under SRE sign-off."
+  },
+  {
+    "runbook_id": "RB-011",
+    "doc_type": "runbook",
+    "title": "Kafka Consumer Rebalance Storm & max.poll.interval.ms Exceeded",
+    "service": "notification-worker",
+    "failure_class": "kafka_lag_poison_pill",
+    "severity": "SEV2",
+    "symptoms": [
+      "CommitFailedException: member revoked due to exceeding max.poll.interval.ms",
+      "All partitions across consumer group experience growing lag simultaneously",
+      "Continuous JoinGroup / SyncGroup rebalance loop in broker and consumer logs"
+    ],
+    "diagnostic_commands": [
+      "kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group notification-worker-prod --state",
+      "kubectl logs -l app=notification-worker --tail=200 | grep -iE 'rebalance|CommitFailed|max.poll'"
+    ],
+    "remediation_steps": [
+      "Verify whether batch size (`max.poll.records`) was recently raised or downstream webhook latency grew.",
+      "Propose revert_config or rollback_deploy to lower `max.poll.records` and stabilize cooperative sticky rebalancing."
+    ],
+    "safe_action_type": "revert_config",
+    "body_markdown": "When Kafka consumers spend longer processing a fetched batch than `max.poll.interval.ms`, the group coordinator evicts the consumer and triggers a stop-the-world rebalance storm across every partition. Check recent consumer config changes (`max.poll.records`, `session.timeout.ms`) and propose `revert_config` or `scale_replicas` after approval."
+  },
+  {
+    "runbook_id": "RB-012",
+    "doc_type": "runbook",
+    "title": "Kafka Under-Replicated Partitions & Broker Disk Saturation",
+    "service": "order-events-kafka",
+    "failure_class": "kafka_lag_poison_pill",
+    "severity": "SEV1",
+    "symptoms": [
+      "UnderReplicatedPartitions > 0 and ISR shrink alerts firing on Kafka brokers",
+      "Producer RecordTooLargeException or NotEnoughReplicasException when acks=all",
+      "Broker EBS volume usage above 92% halting segment appends and causing consumer stalls"
+    ],
+    "diagnostic_commands": [
+      "kafka-topics.sh --bootstrap-server kafka:9092 --describe --under-replicated-partitions",
+      "df -h /var/lib/kafka/data"
+    ],
+    "remediation_steps": [
+      "Check broker disk utilization and topic retention settings (`retention.ms` / `retention.bytes`).",
+      "Propose revert_config to tighten retention policy or expand EBS volume and rebalance leaders."
+    ],
+    "safe_action_type": "revert_config",
+    "body_markdown": "Broker disk pressure or misconfigured infinite topic retention causes Kafka broker crashes, ISR shrinks, and `NotEnoughReplicasException` errors that stall order event ingestion and spike consumer lag. Inspect under-replicated partitions and retention overrides; propose `revert_config` under SRE approval."
+  },
+  {
+    "runbook_id": "RB-013",
+    "doc_type": "runbook",
+    "title": "Kubernetes Pod OOMKill CrashLoopBackOff (Exit Code 137)",
+    "service": "geo-routing-engine",
+    "failure_class": "k8s_oomkill_config",
+    "severity": "SEV1",
+    "symptoms": [
+      "Pods restarting repeatedly with Last State: Terminated, Reason: OOMKilled, Exit Code: 137",
+      "Container RSS climbs steeply to memory limit (e.g., 2Gi/4Gi) before kernel cgroup oom-killer strikes",
+      "Available healthy replicas fall below PDB minimum causing 503 upstream failures"
+    ],
+    "diagnostic_commands": [
+      "kubectl describe pod -l app=geo-routing-engine -n prod | grep -A 8 'Last State'",
+      "kubectl top pods -l app=geo-routing-engine -n prod",
+      "promql: kube_pod_container_status_last_terminated_reason{reason='OOMKilled'}"
+    ],
+    "remediation_steps": [
+      "Correlate OOMKill onset with recent image or Helm memory limit changes.",
+      "If caused by memory leak or bloated cache in a recent deploy, propose rollback_deploy.",
+      "If caused by legitimate graph/traffic growth with tightened cgroup limit, propose revert_config or scale_replicas."
+    ],
+    "safe_action_type": "rollback_deploy",
+    "body_markdown": "Exit Code 137 indicates the Linux kernel cgroup OOM killer terminated a container exceeding its Kubernetes `resources.limits.memory`. Distinguish between a sudden memory leak / unbounded in-memory cache introduced by a recent deploy (`rollback_deploy`) versus an overly aggressive Helm limit reduction (`revert_config`)."
+  },
+  {
+    "runbook_id": "RB-014",
+    "doc_type": "runbook",
+    "title": "Edge API Gateway Rate-Limiter Misconfiguration Rejecting Valid Traffic",
+    "service": "edge-api-gateway",
+    "failure_class": "k8s_oomkill_config",
+    "severity": "SEV1",
+    "symptoms": [
+      "Surge in HTTP 429 Too Many Requests across legitimate mobile & web clients",
+      "Origin backend services show dropping QPS and healthy latency while edge rejects >35% of requests",
+      "Envoy ratelimit config map updated within the last 15 minutes"
+    ],
+    "diagnostic_commands": [
+      "kubectl get configmap envoy-ratelimit-config -n edge -o yaml",
+      "promql: sum by (route) (rate(envoy_http_downstream_rq_xx{response_code='429'}[2m]))"
+    ],
+    "remediation_steps": [
+      "Inspect recent Envoy ratelimit ConfigMap or Helm values diff for unit typo (e.g., requests_per_minute vs per_second).",
+      "Propose revert_config to restore prior validated rate-limit thresholds under SRE approval."
+    ],
+    "safe_action_type": "revert_config",
+    "body_markdown": "A single typo in Envoy or ingress rate-limiter rules (such as setting `requests_per_unit: 100` with `unit: hour` instead of `second`, or keying on shared NAT IP) drops legitimate customer checkout traffic with HTTP 429 while downstream services sit idle. Immediately propose `revert_config`."
+  },
+  {
+    "runbook_id": "RB-015",
+    "doc_type": "runbook",
+    "title": "Unbounded Goroutine / Heap Leak Leading to Sawtooth OOMKills",
+    "service": "dispatch-matcher",
+    "failure_class": "k8s_oomkill_config",
+    "severity": "SEV1",
+    "symptoms": [
+      "Sawtooth memory graph climbing monotonically over 20-40 minutes until Exit Code 137 OOMKill",
+      "Go goroutine count or Python tracemalloc object count grows linearly with requests",
+      "HTTP client response bodies or gRPC streams not closed after recent library upgrade"
+    ],
+    "diagnostic_commands": [
+      "curl -s http://<pod>:6060/debug/pprof/goroutine?debug=1 | head -n 40",
+      "kubectl logs -l app=dispatch-matcher --previous --tail=100"
+    ],
+    "remediation_steps": [
+      "Confirm monotonic heap/goroutine growth started immediately following a specific commit SHA.",
+      "Propose rollback_deploy to revert the leaking release and restore stable memory plateau."
+    ],
+    "safe_action_type": "rollback_deploy",
+    "body_markdown": "Sawtooth memory exhaustion with periodic OOMKills every 20-45 minutes points to a resource leak (unclosed HTTP bodies, leaked goroutines, or unbounded LRU map) rather than a traffic burst. Correlate leak start time against recent deployments and propose `rollback_deploy`."
+  },
+  {
+    "runbook_id": "RB-016",
+    "doc_type": "runbook",
+    "title": "mTLS Leaf Certificate Expiration & Mesh Handshake Failures",
+    "service": "identity-auth-svc",
+    "failure_class": "tls_dns_cascade",
+    "severity": "SEV1",
+    "symptoms": [
+      "x509: certificate has expired or is not yet valid in Envoy sidecar and gRPC client logs",
+      "Sudden 100% failure rate across all callers communicating with identity-auth-svc or edge ingress",
+      "cert-manager / Vault PKI renewal job failed silently 24h prior"
+    ],
+    "diagnostic_commands": [
+      "openssl s_client -connect identity-auth-svc.prod.svc:8443 </dev/null 2>/dev/null | openssl x509 -noout -dates -subject",
+      "kubectl get certificates -A | grep -v True"
+    ],
+    "remediation_steps": [
+      "Confirm expired `notAfter` timestamp on leaf TLS certificate.",
+      "Verify zero culprit application deploys caused the outage (non-deploy PKI failure).",
+      "Propose rotate_tls_cert to force Vault PKI re-issuance and Envoy SDS secret reload."
+    ],
+    "safe_action_type": "rotate_tls_cert",
+    "body_markdown": "Expired mTLS or ingress TLS certificates cause abrupt 100% handshake failures (`x509: certificate has expired`, `SSL_ERROR_EXPIRED_CERT_ALERT`) across dependent microservices with no preceding application code change. Check `openssl x509 -dates` and cert-manager status, then propose `rotate_tls_cert` under SRE sign-off."
+  },
+  {
+    "runbook_id": "RB-017",
+    "doc_type": "runbook",
+    "title": "CoreDNS NXDOMAIN Storm & Node Conntrack Table Exhaustion",
+    "service": "identity-auth-svc",
+    "failure_class": "tls_dns_cascade",
+    "severity": "SEV1",
+    "symptoms": [
+      "Intermittent lookup failures: `Temporary failure in name resolution` / `NXDOMAIN` / `i/o timeout` on port 53",
+      "CoreDNS pods throttled or conntrack table drops (`nf_conntrack: table full, dropping packet`)",
+      "ndots:5 search-domain amplification after CoreDNS Corefile change or high pod churn"
+    ],
+    "diagnostic_commands": [
+      "kubectl logs -n kube-system -l k8s-app=kube-dns --tail=100",
+      "promql: sum(rate(coredns_dns_responses_total{rcode=~'SERVFAIL|NXDOMAIN'}[2m]))"
+    ],
+    "remediation_steps": [
+      "Check CoreDNS Corefile changes, upstream forwarder health, and CoreDNS replica saturation.",
+      "Propose revert_config if Corefile was modified, or scale_replicas on CoreDNS + enable NodeLocal DNSCache."
+    ],
+    "safe_action_type": "revert_config",
+    "body_markdown": "DNS resolution failures in Kubernetes cascade across every microservice making outbound RPCs, manifesting as `dial tcp: lookup <svc>: i/o timeout` or `SERVFAIL`. Verify CoreDNS ConfigMap changes and replica CPU utilization; propose `revert_config` or `scale_replicas`."
+  },
+  {
+    "runbook_id": "RB-018",
+    "doc_type": "runbook",
+    "title": "gRPC Deadline Propagation Cascade & Exponential Retry Storm",
+    "service": "checkout-orchestrator",
+    "failure_class": "tls_dns_cascade",
+    "severity": "SEV1",
+    "symptoms": [
+      "DEADLINE_EXCEEDED propagating across multi-hop gRPC call chain (edge -> checkout -> geo/fraud)",
+      "Aggressive client retry policy (3x retries with no jitter or budget) amplifies QPS 4x during minor latency blip",
+      "Downstream services become metastable even after initial transient slowness clears"
+    ],
+    "diagnostic_commands": [
+      "promql: sum by (service, grpc_code) (rate(grpc_client_handled_total{grpc_code='DeadlineExceeded'}[2m]))",
+      "kubectl get virtualservice -n prod -o yaml | grep -A 10 retries"
+    ],
+    "remediation_steps": [
+      "Identify which hop tightened gRPC timeout or raised retry count without retry-budget cap.",
+      "Propose adjust_grpc_deadline (or revert_config if caused by Istio/Envoy VirtualService change) to shed retries and restore deadline budget."
+    ],
+    "safe_action_type": "adjust_grpc_deadline",
+    "body_markdown": "Metastable gRPC retry storms occur when an upstream caller sets an overly tight deadline or aggressive retry multiplier against a slightly degraded downstream service, quadrupling load and locking the call graph in permanent `DEADLINE_EXCEEDED`. Inspect VirtualService/gRPC client configs and propose `adjust_grpc_deadline` or `rollback_deploy`."
+  },
+  {
+    "runbook_id": "PM-019",
+    "doc_type": "postmortem",
+    "title": "Postmortem 2025-Q4: Checkout 504 Cascade Driven by Payment-Ledger PgBouncer Starvation",
+    "service": "payment-ledger",
+    "failure_class": "db_pool_exhaustion",
+    "severity": "SEV1",
+    "symptoms": [
+      "Initial pager fired on edge-api-gateway and checkout-orchestrator HTTP 504 timeouts",
+      "Root cause traced two hops upstream to payment-ledger PgBouncer cl_waiting=480",
+      "Triggered when a payment-ledger release bumped per-pod pool size from 10 to 40 across 24 pods"
+    ],
+    "diagnostic_commands": [
+      "psql -p 6432 pgbouncer -c 'SHOW POOLS;'",
+      "promql: pgbouncer_pools_client_waiting_connections{db='payments'}"
+    ],
+    "remediation_steps": [
+      "Always traverse service topology from checkout-orchestrator to payment-ledger before blaming edge.",
+      "Roll back offending pool-size deployment or restart PgBouncer after capping app max_connections."
+    ],
+    "safe_action_type": "rollback_deploy",
+    "body_markdown": "In Q4 2025, an incident paged edge-api-gateway and checkout-orchestrator for 504 Gateway Timeouts. Surface logs blamed checkout-orchestrator, but topology correlation revealed payment-ledger's PgBouncer pool was saturated (480 waiting clients) after a deploy increased per-pod SQLAlchemy pool_size without raising Aurora max_connections. Rollback of payment-ledger restored checkout SLO in 3 minutes."
+  },
+  {
+    "runbook_id": "TOPO-020",
+    "doc_type": "topology_map",
+    "title": "Critical Path Service Dependency Map & Blast-Radius Triage Guide",
+    "service": "checkout-orchestrator",
+    "failure_class": "tls_dns_cascade",
+    "severity": "SEV1",
+    "symptoms": [
+      "Multiple downstream services paging simultaneously during shared upstream fault",
+      "edge-api-gateway 503/504 alerts masking root faults in identity-auth-svc, payment-ledger, or driver-state-redis"
+    ],
+    "diagnostic_commands": [
+      "sre-mcp get_service_topology checkout-orchestrator",
+      "sre-mcp get_service_topology dispatch-matcher"
+    ],
+    "remediation_steps": [
+      "Walk upstream dependencies first: identity-auth-svc (auth/mTLS/DNS), payment-ledger (Aurora/PgBouncer), driver-state-redis, order-events-kafka.",
+      "Always isolate the deepest unhealthy upstream dependency before proposing remediation."
+    ],
+    "safe_action_type": "adjust_grpc_deadline",
+    "body_markdown": "Critical path topology: edge-api-gateway -> checkout-orchestrator -> [pricing-engine, payment-ledger, merchant-catalog, fraud-scoring-svc, identity-auth-svc] and edge-api-gateway -> dispatch-matcher -> [geo-routing-engine, driver-state-redis, order-events-kafka]. When edge-api-gateway or checkout-orchestrator pages, always inspect upstream dependencies to separate the originating root-cause service from victims."
+  }
+]

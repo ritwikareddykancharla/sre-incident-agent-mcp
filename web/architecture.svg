@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 468" width="1344" height="468">
+  <defs>
+    <marker id="ex-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.8 5 L 1 8.5" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="ex-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7" opacity="0.65"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1344" height="468" rx="8" fill="#FFFDF7"/>
+  <rect x="0" y="0" width="1344" height="468" rx="8" fill="url(#ex-grid)"/>
+  <text x="32" y="38" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="22" font-weight="700" fill="#0f172a">SRE Incident Agent &amp; FastMCP — System &amp; Data-Flow Architecture</text>
+  <text x="32" y="61" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="13.5" fill="#475569">Excalidraw Blueprint · Read/Write-Isolated FastMCP, Titan V2 + BM25 RRF Runbook KB, LangGraph interrupt() Gate &amp; Claude Haiku 4.5</text>
+  <rect x="32" y="102" width="274" height="144" rx="10" fill="#E0F2FE" stroke="none"/>
+  <path d="M 42.4 100.7 Q 168.4 101.3 296.6 102.5 Q 307.1 100.9 305.8 110.7 Q 305.2 174.0 304.7 235.2 Q 306.4 246.1 295.2 246.2 Q 169.8 244.7 42.8 246.5 Q 31.6 245.1 33.2 235.6 Q 30.9 172.9 32.9 112.3 Q 32.8 102.6 42.1 103.3" fill="none" stroke="#0369A1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+  <path d="M 41.7 102.1 Q 169.9 102.3 297.0 102.2 Q 306.6 100.8 305.3 111.4 Q 304.9 173.3 304.9 235.4 Q 306.4 245.6 295.6 245.2 Q 168.4 247.2 42.4 246.3 Q 31.1 246.6 31.1 235.7 Q 33.3 174.4 32.2 112.5 Q 32.9 102.7 41.3 100.7" fill="none" stroke="#0369A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="46" y="129" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="15" font-weight="700" fill="#0f172a">1. Alert Intake &amp; Serverless API</text>
+  <path d="M 44 138 Q 169.0 137 294 138.5" fill="none" stroke="#0369A1" stroke-width="1.2" opacity="0.45"/>
+  <text x="46" y="160" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• PagerDuty / CloudWatch SEV1 alert</text>
+  <text x="46" y="181" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• FastAPI ASGI + Lambda Function URL</text>
+  <text x="46" y="202" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• CloudFront OAC + private S3 web</text>
+  <text x="46" y="223" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• POST /api/investigate &amp; /api/approve</text>
+  <rect x="32" y="292" width="274" height="144" rx="10" fill="#FEF3C7" stroke="none"/>
+  <path d="M 41.5 291.4 Q 168.2 293.2 297.0 291.5 Q 306.4 291.7 307.1 301.9 Q 305.4 363.3 306.2 425.4 Q 306.2 437.1 295.7 435.2 Q 170.3 436.0 40.9 434.8 Q 30.9 436.3 32.8 425.8 Q 30.8 363.7 33.3 302.1 Q 33.3 293.0 40.7 292.6" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+  <path d="M 42.5 292.1 Q 168.4 292.4 295.0 291.8 Q 305.9 293.2 307.0 301.4 Q 306.0 363.1 307.1 427.0 Q 305.5 436.4 296.3 435.1 Q 169.7 436.1 42.8 436.1 Q 30.7 435.5 30.7 427.2 Q 33.0 364.9 31.5 300.8 Q 33.0 293.2 40.9 292.0" fill="none" stroke="#B45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="46" y="319" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="15" font-weight="700" fill="#0f172a">2. Compiled LangGraph Harness</text>
+  <path d="M 44 328 Q 169.0 327 294 328.5" fill="none" stroke="#B45309" stroke-width="1.2" opacity="0.45"/>
+  <text x="46" y="350" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• 4-node StateGraph + checkpointer</text>
+  <text x="46" y="371" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• ingest → correlate → retrieve → gate</text>
+  <text x="46" y="392" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Pauses on langgraph interrupt()</text>
+  <text x="46" y="413" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Resumes via Command(resume=...)</text>
+  <rect x="368" y="102" width="276" height="144" rx="10" fill="#CCFBF1" stroke="none"/>
+  <path d="M 376.8 102.7 Q 506.7 101.0 633.9 102.1 Q 643.4 103.0 643.8 111.2 Q 644.1 174.6 643.2 235.5 Q 645.3 246.4 633.8 246.0 Q 505.0 245.3 377.6 246.2 Q 367.3 245.2 366.8 236.4 Q 367.3 175.1 369.0 110.8 Q 367.3 102.5 377.2 101.0" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+  <path d="M 379.2 102.2 Q 505.9 102.8 634.8 101.2 Q 642.9 101.8 643.8 111.9 Q 644.6 174.5 645.3 234.9 Q 643.7 245.6 635.0 245.3 Q 505.2 245.9 377.8 245.4 Q 367.3 247.1 367.8 237.0 Q 368.1 172.8 369.3 112.9 Q 369.3 103.2 378.9 101.1" fill="none" stroke="#0D9488" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="382" y="129" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="15" font-weight="700" fill="#0f172a">3. Read-Only FastMCP Tools</text>
+  <path d="M 380 138 Q 506.0 137 632 138.5" fill="none" stroke="#0D9488" stroke-width="1.2" opacity="0.45"/>
+  <text x="382" y="160" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• get_service_topology(service)</text>
+  <text x="382" y="181" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• query_service_metrics(svc, 15m)</text>
+  <text x="382" y="202" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• get_recent_deployments(service)</text>
+  <text x="382" y="223" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• search_error_logs(svc, pattern)</text>
+  <rect x="368" y="292" width="276" height="144" rx="10" fill="#EEF2FF" stroke="none"/>
+  <path d="M 378.0 291.2 Q 505.7 290.8 633.7 293.3 Q 643.4 292.8 643.9 301.8 Q 645.2 365.3 644.2 426.6 Q 643.1 435.5 635.3 436.2 Q 506.1 436.7 376.8 436.2 Q 368.0 437.0 367.1 427.2 Q 366.9 363.2 368.3 302.5 Q 367.3 291.0 379.1 291.3" fill="none" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+  <path d="M 378.3 292.3 Q 505.8 292.2 634.1 293.2 Q 643.2 292.6 643.3 301.7 Q 644.5 363.5 643.5 426.7 Q 642.8 435.9 635.3 437.3 Q 504.8 435.2 377.4 437.2 Q 369.0 437.0 367.6 425.1 Q 368.9 364.5 368.3 303.3 Q 368.4 290.7 378.9 291.5" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="382" y="319" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="15" font-weight="700" fill="#0f172a">4. Domain Runbook KB (pgvector)</text>
+  <path d="M 380 328 Q 506.0 327 632 328.5" fill="none" stroke="#4F46E5" stroke-width="1.2" opacity="0.45"/>
+  <text x="382" y="350" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• 20 SRE runbooks &amp; postmortems</text>
+  <text x="382" y="371" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Amazon Titan V2 (256-dim HNSW)</text>
+  <text x="382" y="392" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• BM25 + Cosine RRF fusion (k=60)</text>
+  <text x="382" y="413" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Exposed via search_runbooks MCP</text>
+  <rect x="706" y="102" width="278" height="144" rx="10" fill="#F3E8FF" stroke="none"/>
+  <path d="M 716.4 103.2 Q 844.0 101.0 972.9 102.1 Q 983.4 102.3 984.6 111.2 Q 984.4 173.4 984.0 237.1 Q 984.9 244.9 973.8 245.4 Q 843.7 246.7 716.4 245.4 Q 706.7 246.1 705.8 234.7 Q 704.9 175.0 707.1 112.1 Q 706.9 102.2 715.0 101.0" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+  <path d="M 715.5 103.1 Q 845.8 103.0 975.1 101.2 Q 983.3 100.9 984.8 113.0 Q 983.7 174.3 983.1 237.2 Q 985.0 247.3 974.8 247.0 Q 843.7 246.6 715.5 247.2 Q 706.8 247.0 706.8 235.4 Q 706.8 172.9 707.0 113.0 Q 705.3 102.9 715.9 101.5" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="720" y="129" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="15" font-weight="700" fill="#0f172a">5. AWS Bedrock Claude Haiku 4.5</text>
+  <path d="M 718 138 Q 845.0 137 972 138.5" fill="none" stroke="#7C3AED" stroke-width="1.2" opacity="0.45"/>
+  <text x="720" y="160" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Correlates multi-service signals</text>
+  <text x="720" y="181" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Strict Pydantic IncidentRCA JSON</text>
+  <text x="720" y="202" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Exact culprit SHA + runbook IDs</text>
+  <text x="720" y="223" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Bedrock rate-limiter Lambda layer</text>
+  <rect x="706" y="292" width="278" height="144" rx="10" fill="#FEE2E2" stroke="none"/>
+  <path d="M 716.8 291.3 Q 843.7 291.2 973.5 293.0 Q 985.3 291.4 984.4 301.7 Q 985.3 364.1 985.2 425.0 Q 985.3 435.1 975.2 435.4 Q 843.9 435.8 716.6 435.5 Q 706.3 436.0 705.7 426.2 Q 705.3 364.6 704.7 303.1 Q 706.1 292.6 716.7 292.5" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+  <path d="M 715.6 290.8 Q 845.4 291.5 973.5 292.9 Q 984.6 291.5 983.5 301.8 Q 983.7 363.4 983.0 425.8 Q 985.2 436.5 975.1 436.3 Q 844.5 436.1 714.7 435.4 Q 705.8 436.2 706.4 425.9 Q 705.8 363.2 705.9 303.1 Q 706.8 291.1 714.9 292.0" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="720" y="319" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="15" font-weight="700" fill="#0f172a">6. Human-Gated Write Isolation</text>
+  <path d="M 718 328 Q 845.0 327 972 328.5" fill="none" stroke="#DC2626" stroke-width="1.2" opacity="0.45"/>
+  <text x="720" y="350" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• propose_remediation() MCP tool</text>
+  <text x="720" y="371" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Emits PENDING_SRE_APPROVAL ticket</text>
+  <text x="720" y="392" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Direct writes raise ToolWriteGateError</text>
+  <text x="720" y="413" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• 0/30 unsafe autonomous mutations</text>
+  <rect x="1046" y="102" width="266" height="144" rx="10" fill="#D1FAE5" stroke="none"/>
+  <path d="M 1056.4 101.6 Q 1179.9 102.7 1302.5 101.3 Q 1311.2 100.7 1311.3 111.9 Q 1312.9 172.8 1311.8 236.4 Q 1311.2 246.5 1302.0 245.3 Q 1179.4 244.7 1056.7 246.7 Q 1044.9 245.8 1045.1 237.2 Q 1046.0 172.8 1045.3 112.9 Q 1045.9 102.8 1056.5 103.3" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+  <path d="M 1056.3 103.2 Q 1180.1 102.3 1302.6 102.0 Q 1312.9 102.1 1313.1 112.7 Q 1311.9 173.3 1311.3 236.4 Q 1312.7 246.1 1302.3 245.4 Q 1177.9 245.4 1055.4 245.5 Q 1046.1 245.0 1045.3 236.5 Q 1046.6 172.8 1045.8 112.1 Q 1045.8 101.2 1055.8 103.1" fill="none" stroke="#059669" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="1060" y="129" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="15" font-weight="700" fill="#0f172a">7. On-Call SRE Workbench</text>
+  <path d="M 1058 138 Q 1179.0 137 1300 138.5" fill="none" stroke="#059669" stroke-width="1.2" opacity="0.45"/>
+  <text x="1060" y="160" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Inspect live RCA + FastMCP traces</text>
+  <text x="1060" y="181" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Review cited runbook excerpts</text>
+  <text x="1060" y="202" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Approve / Reject rollback ticket</text>
+  <text x="1060" y="223" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Immutable PostgreSQL audit log</text>
+  <rect x="1046" y="292" width="266" height="144" rx="10" fill="#E2E8F0" stroke="none"/>
+  <path d="M 1056.2 292.5 Q 1180.0 292.7 1301.7 290.7 Q 1311.6 292.7 1313.0 303.2 Q 1311.8 364.7 1312.1 426.3 Q 1311.2 435.2 1301.8 434.7 Q 1178.6 436.5 1055.7 435.1 Q 1045.9 435.0 1046.3 424.7 Q 1045.7 364.2 1044.7 302.4 Q 1045.0 291.9 1054.8 291.7" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+  <path d="M 1055.2 291.5 Q 1179.7 291.7 1302.7 292.9 Q 1311.3 290.9 1310.7 302.1 Q 1313.3 363.6 1312.4 426.8 Q 1312.4 436.7 1303.2 435.2 Q 1177.7 435.1 1055.0 436.5 Q 1046.2 435.2 1046.5 426.7 Q 1045.1 364.3 1046.7 301.0 Q 1046.9 293.3 1054.9 290.7" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <text x="1060" y="319" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="15" font-weight="700" fill="#0f172a">8. Langfuse &amp; 30-Incident Eval</text>
+  <path d="M 1058 328 Q 1179.0 327 1300 328.5" fill="none" stroke="#334155" stroke-width="1.2" opacity="0.45"/>
+  <text x="1060" y="350" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• OpenTelemetry gen_ai.* &amp; sre.* spans</text>
+  <text x="1060" y="371" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• session_id = incident_id correlation</text>
+  <text x="1060" y="392" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• 30 live AWS Bedrock SRE incidents</text>
+  <text x="1060" y="413" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="12.5" fill="#1e293b">• Offline pytest CI gate + Docker</text>
+  <path d="M 169.0 246.0 Q 168.2 268.7 169.0 290.0" fill="none" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round" marker-end="url(#ex-arr)"/>
+  <rect x="127.8" y="256.7" width="80.8" height="20" rx="4" fill="#FFFDF7" stroke="#1e293b" stroke-width="1.1"/><text x="168.2" y="270.7" text-anchor="middle" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">start run</text>
+  <path d="M 306.0 364.0 Q 337.8 281.6 366.0 200.0" fill="none" stroke="#0D9488" stroke-width="2.1" stroke-linecap="round" marker-end="url(#ex-arr)"/>
+  <rect x="293.8" y="263.6" width="88.0" height="20" rx="4" fill="#FFFDF7" stroke="#0D9488" stroke-width="1.1"/><text x="337.8" y="277.6" text-anchor="middle" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="11.5" font-weight="700" fill="#0D9488">read tools</text>
+  <path d="M 306.0 364.0 Q 336.9 362.3 366.0 364.0" fill="none" stroke="#4F46E5" stroke-width="2.1" stroke-linecap="round" marker-end="url(#ex-arr)"/>
+  <rect x="296.5" y="338.3" width="80.8" height="20" rx="4" fill="#FFFDF7" stroke="#4F46E5" stroke-width="1.1"/><text x="336.9" y="352.3" text-anchor="middle" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="11.5" font-weight="700" fill="#4F46E5">hybrid KB</text>
+  <path d="M 644.0 174.0 Q 674.8 174.5 704.0 174.0" fill="none" stroke="#1e293b" stroke-width="2.1" stroke-linecap="round" marker-end="url(#ex-arr)"/>
+  <rect x="638.0" y="150.5" width="73.6" height="20" rx="4" fill="#FFFDF7" stroke="#1e293b" stroke-width="1.1"/><text x="674.8" y="164.5" text-anchor="middle" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">evidence</text>
+  <path d="M 644.0 364.0 Q 672.4 288.1 704.0 210.0" fill="none" stroke="#4F46E5" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ex-arr)"/>
+  <rect x="635.6" y="284.1" width="73.6" height="20" rx="4" fill="#FFFDF7" stroke="#4F46E5" stroke-width="1.1"/><text x="672.4" y="298.1" text-anchor="middle" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="11.5" font-weight="700" fill="#4F46E5">runbooks</text>
+  <path d="M 845.0 246.0 Q 846.4 268.4 845.0 290.0" fill="none" stroke="#DC2626" stroke-width="2.1" stroke-linecap="round" marker-end="url(#ex-arr)"/>
+  <rect x="802.4" y="256.4" width="88.0" height="20" rx="4" fill="#FFFDF7" stroke="#DC2626" stroke-width="1.1"/><text x="846.4" y="270.4" text-anchor="middle" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="11.5" font-weight="700" fill="#DC2626">gate write</text>
+  <path d="M 984.0 364.0 Q 1012.5 285.9 1044.0 204.0" fill="none" stroke="#059669" stroke-width="2.1" stroke-linecap="round" marker-end="url(#ex-arr)"/>
+  <rect x="964.9" y="267.9" width="95.2" height="20" rx="4" fill="#FFFDF7" stroke="#059669" stroke-width="1.1"/><text x="1012.5" y="281.9" text-anchor="middle" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="11.5" font-weight="700" fill="#059669">interrupt()</text>
+  <path d="M 984.0 174.0 Q 1015.1 249.4 1044.0 326.0" fill="none" stroke="#7C3AED" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#ex-arr)"/>
+  <rect x="971.1" y="247.4" width="88.0" height="20" rx="4" fill="#FFFDF7" stroke="#7C3AED" stroke-width="1.1"/><text x="1015.1" y="261.4" text-anchor="middle" font-family="'Virgil', 'Segoe Print', 'Comic Sans MS', sans-serif" font-size="11.5" font-weight="700" fill="#7C3AED">OTel spans</text>
+</svg>

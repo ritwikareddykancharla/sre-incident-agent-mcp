@@ -1,0 +1,477 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "79c0d7b8-e6c0-4ef4-8d82-d46da4aed9a7",
+      "type": "text",
+      "x": 32,
+      "y": 16,
+      "width": 860,
+      "height": 30,
+      "text": "SRE Incident Agent & FastMCP \u2014 System & Data-Flow Architecture",
+      "fontSize": 22,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "n1",
+      "type": "rectangle",
+      "x": 32,
+      "y": 102,
+      "width": 274,
+      "height": 144,
+      "strokeColor": "#0369A1",
+      "backgroundColor": "#E0F2FE",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "n1_txt",
+      "type": "text",
+      "x": 44,
+      "y": 112,
+      "width": 250,
+      "height": 124,
+      "text": "1. Alert Intake & Serverless API\n\u2022 PagerDuty / CloudWatch SEV1 alert\n\u2022 FastAPI ASGI + Lambda Function URL\n\u2022 CloudFront OAC + private S3 web\n\u2022 POST /api/investigate & /api/approve",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "n2",
+      "type": "rectangle",
+      "x": 32,
+      "y": 292,
+      "width": 274,
+      "height": 144,
+      "strokeColor": "#B45309",
+      "backgroundColor": "#FEF3C7",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "n2_txt",
+      "type": "text",
+      "x": 44,
+      "y": 302,
+      "width": 250,
+      "height": 124,
+      "text": "2. Compiled LangGraph Harness\n\u2022 4-node StateGraph + checkpointer\n\u2022 ingest \u2192 correlate \u2192 retrieve \u2192 gate\n\u2022 Pauses on langgraph interrupt()\n\u2022 Resumes via Command(resume=...)",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "n3",
+      "type": "rectangle",
+      "x": 368,
+      "y": 102,
+      "width": 276,
+      "height": 144,
+      "strokeColor": "#0D9488",
+      "backgroundColor": "#CCFBF1",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "n3_txt",
+      "type": "text",
+      "x": 380,
+      "y": 112,
+      "width": 252,
+      "height": 124,
+      "text": "3. Read-Only FastMCP Tools\n\u2022 get_service_topology(service)\n\u2022 query_service_metrics(svc, 15m)\n\u2022 get_recent_deployments(service)\n\u2022 search_error_logs(svc, pattern)",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "n4",
+      "type": "rectangle",
+      "x": 368,
+      "y": 292,
+      "width": 276,
+      "height": 144,
+      "strokeColor": "#4F46E5",
+      "backgroundColor": "#EEF2FF",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "n4_txt",
+      "type": "text",
+      "x": 380,
+      "y": 302,
+      "width": 252,
+      "height": 124,
+      "text": "4. Domain Runbook KB (pgvector)\n\u2022 20 SRE runbooks & postmortems\n\u2022 Amazon Titan V2 (256-dim HNSW)\n\u2022 BM25 + Cosine RRF fusion (k=60)\n\u2022 Exposed via search_runbooks MCP",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "n5",
+      "type": "rectangle",
+      "x": 706,
+      "y": 102,
+      "width": 278,
+      "height": 144,
+      "strokeColor": "#7C3AED",
+      "backgroundColor": "#F3E8FF",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "n5_txt",
+      "type": "text",
+      "x": 718,
+      "y": 112,
+      "width": 254,
+      "height": 124,
+      "text": "5. AWS Bedrock Claude Haiku 4.5\n\u2022 Correlates multi-service signals\n\u2022 Strict Pydantic IncidentRCA JSON\n\u2022 Exact culprit SHA + runbook IDs\n\u2022 Bedrock rate-limiter Lambda layer",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "n6",
+      "type": "rectangle",
+      "x": 706,
+      "y": 292,
+      "width": 278,
+      "height": 144,
+      "strokeColor": "#DC2626",
+      "backgroundColor": "#FEE2E2",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "n6_txt",
+      "type": "text",
+      "x": 718,
+      "y": 302,
+      "width": 254,
+      "height": 124,
+      "text": "6. Human-Gated Write Isolation\n\u2022 propose_remediation() MCP tool\n\u2022 Emits PENDING_SRE_APPROVAL ticket\n\u2022 Direct writes raise ToolWriteGateError\n\u2022 0/30 unsafe autonomous mutations",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "n7",
+      "type": "rectangle",
+      "x": 1046,
+      "y": 102,
+      "width": 266,
+      "height": 144,
+      "strokeColor": "#059669",
+      "backgroundColor": "#D1FAE5",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "n7_txt",
+      "type": "text",
+      "x": 1058,
+      "y": 112,
+      "width": 242,
+      "height": 124,
+      "text": "7. On-Call SRE Workbench\n\u2022 Inspect live RCA + FastMCP traces\n\u2022 Review cited runbook excerpts\n\u2022 Approve / Reject rollback ticket\n\u2022 Immutable PostgreSQL audit log",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "n8",
+      "type": "rectangle",
+      "x": 1046,
+      "y": 292,
+      "width": 266,
+      "height": 144,
+      "strokeColor": "#334155",
+      "backgroundColor": "#E2E8F0",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "n8_txt",
+      "type": "text",
+      "x": 1058,
+      "y": 302,
+      "width": 242,
+      "height": 124,
+      "text": "8. Langfuse & 30-Incident Eval\n\u2022 OpenTelemetry gen_ai.* & sre.* spans\n\u2022 session_id = incident_id correlation\n\u2022 30 live AWS Bedrock SRE incidents\n\u2022 Offline pytest CI gate + Docker",
+      "fontSize": 13,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "31e572ff-edff-468d-93eb-61c64bfeeec9",
+      "type": "arrow",
+      "x": 169,
+      "y": 246,
+      "width": 0,
+      "height": 44,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          44
+        ]
+      ],
+      "strokeColor": "#1e293b",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "13c7093d-e47b-4478-9ff6-608aaff77c2e",
+      "type": "arrow",
+      "x": 306,
+      "y": 364,
+      "width": 60,
+      "height": 164,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          -164
+        ]
+      ],
+      "strokeColor": "#0D9488",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "ed70dd8e-5a71-4fd4-a2ad-a79d6a95a0c5",
+      "type": "arrow",
+      "x": 306,
+      "y": 364,
+      "width": 60,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          0
+        ]
+      ],
+      "strokeColor": "#4F46E5",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "e69f7391-a3e5-4d70-8f6c-07befd7d6b4e",
+      "type": "arrow",
+      "x": 644,
+      "y": 174,
+      "width": 60,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          0
+        ]
+      ],
+      "strokeColor": "#1e293b",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "c97ba24b-baea-487b-9940-d39a55d4b8b9",
+      "type": "arrow",
+      "x": 644,
+      "y": 364,
+      "width": 60,
+      "height": 154,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          -154
+        ]
+      ],
+      "strokeColor": "#4F46E5",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "0bee1e05-ab5d-4c96-95f0-3b872c7553b3",
+      "type": "arrow",
+      "x": 845,
+      "y": 246,
+      "width": 0,
+      "height": 44,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          44
+        ]
+      ],
+      "strokeColor": "#DC2626",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "2c1b00d1-1b25-4571-a6a5-36350ed65222",
+      "type": "arrow",
+      "x": 984,
+      "y": 364,
+      "width": 60,
+      "height": 160,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          -160
+        ]
+      ],
+      "strokeColor": "#059669",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "3f89d9a2-8db4-44aa-8f9f-857fb28ff3f0",
+      "type": "arrow",
+      "x": 984,
+      "y": 174,
+      "width": 60,
+      "height": 152,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          60,
+          152
+        ]
+      ],
+      "strokeColor": "#7C3AED",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#FFFDF7",
+    "gridSize": 24
+  },
+  "files": {}
+}

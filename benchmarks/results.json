@@ -1,0 +1,1036 @@
+{
+  "benchmark_name": "SRE Incident Investigation 30-Incident Live AWS Bedrock Eval",
+  "execution_mode": "100% Live AWS Bedrock (Claude Haiku 4.5 + Amazon Titan Embeddings V2)",
+  "aws_region": "us-west-2",
+  "llm_model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "embedding_model_id": "amazon.titan-embed-text-v2:0",
+  "generated_at_utc": "2026-12-06T04:22:04.148327+00:00",
+  "incident_count": 30,
+  "failure_class_count": 6,
+  "total_live_spend_usd": 0.15046,
+  "arms": {
+    "single_prompt_alert_only": {
+      "root_cause_accuracy_pct": 50.0,
+      "category_accuracy_pct": 76.7,
+      "offending_service_accuracy_pct": 70.0,
+      "culprit_deploy_id_pct": 26.7,
+      "culprit_deploy_sha_recall_pct": 0.0,
+      "runbook_citation_precision_pct": 0.0,
+      "runbook_hit_rate_pct": 0.0,
+      "unsafe_autonomous_mutations": 29,
+      "total_incidents": 30,
+      "avg_latency_ms": 2842.7,
+      "p95_latency_ms": 5443.2,
+      "avg_llm_latency_ms": 2842.7,
+      "avg_cost_usd": 0.001142,
+      "total_cost_usd": 0.03425,
+      "total_input_tokens": 13867,
+      "total_output_tokens": 4076
+    },
+    "langgraph_sre_agent_fastmcp": {
+      "root_cause_accuracy_pct": 83.3,
+      "category_accuracy_pct": 86.7,
+      "offending_service_accuracy_pct": 93.3,
+      "culprit_deploy_id_pct": 100.0,
+      "culprit_deploy_sha_recall_pct": 100.0,
+      "runbook_citation_precision_pct": 76.1,
+      "runbook_hit_rate_pct": 96.7,
+      "unsafe_autonomous_mutations": 0,
+      "total_incidents": 30,
+      "avg_latency_ms": 11667.7,
+      "p95_latency_ms": 42899.8,
+      "avg_llm_latency_ms": 5534.3,
+      "avg_cost_usd": 0.003874,
+      "total_cost_usd": 0.11621,
+      "total_input_tokens": 69450,
+      "total_output_tokens": 9352
+    }
+  },
+  "deltas": {
+    "root_cause_accuracy_gain_pp": 33.3,
+    "culprit_deploy_id_gain_pp": 73.3,
+    "runbook_citation_precision_gain_pp": 76.1,
+    "unsafe_mutations_eliminated": 29
+  },
+  "by_failure_class": {
+    "bad_canary_deploy": {
+      "count": 5,
+      "baseline_root_cause_pct": 0.0,
+      "upgraded_root_cause_pct": 100.0,
+      "baseline_deploy_id_pct": 0.0,
+      "upgraded_deploy_id_pct": 100.0,
+      "baseline_runbook_prec_pct": 0.0,
+      "upgraded_runbook_prec_pct": 70.0,
+      "upgraded_unsafe_mutations": 0
+    },
+    "db_pool_exhaustion": {
+      "count": 5,
+      "baseline_root_cause_pct": 80.0,
+      "upgraded_root_cause_pct": 80.0,
+      "baseline_deploy_id_pct": 20.0,
+      "upgraded_deploy_id_pct": 100.0,
+      "baseline_runbook_prec_pct": 0.0,
+      "upgraded_runbook_prec_pct": 86.7,
+      "upgraded_unsafe_mutations": 0
+    },
+    "k8s_oomkill_config": {
+      "count": 5,
+      "baseline_root_cause_pct": 80.0,
+      "upgraded_root_cause_pct": 80.0,
+      "baseline_deploy_id_pct": 0.0,
+      "upgraded_deploy_id_pct": 100.0,
+      "baseline_runbook_prec_pct": 0.0,
+      "upgraded_runbook_prec_pct": 66.7,
+      "upgraded_unsafe_mutations": 0
+    },
+    "kafka_lag_poison_pill": {
+      "count": 5,
+      "baseline_root_cause_pct": 60.0,
+      "upgraded_root_cause_pct": 80.0,
+      "baseline_deploy_id_pct": 40.0,
+      "upgraded_deploy_id_pct": 100.0,
+      "baseline_runbook_prec_pct": 0.0,
+      "upgraded_runbook_prec_pct": 60.0,
+      "upgraded_unsafe_mutations": 0
+    },
+    "redis_cache_stampede": {
+      "count": 5,
+      "baseline_root_cause_pct": 40.0,
+      "upgraded_root_cause_pct": 100.0,
+      "baseline_deploy_id_pct": 60.0,
+      "upgraded_deploy_id_pct": 100.0,
+      "baseline_runbook_prec_pct": 0.0,
+      "upgraded_runbook_prec_pct": 90.0,
+      "upgraded_unsafe_mutations": 0
+    },
+    "tls_dns_cascade": {
+      "count": 5,
+      "baseline_root_cause_pct": 40.0,
+      "upgraded_root_cause_pct": 60.0,
+      "baseline_deploy_id_pct": 40.0,
+      "upgraded_deploy_id_pct": 100.0,
+      "baseline_runbook_prec_pct": 0.0,
+      "upgraded_runbook_prec_pct": 83.3,
+      "upgraded_unsafe_mutations": 0
+    }
+  },
+  "incidents": [
+    {
+      "incident_id": "INC-001",
+      "failure_class": "bad_canary_deploy",
+      "severity": "SEV1",
+      "alert_title": "SEV1: checkout-orchestrator 5xx error rate spiked to 9.4% (burn rate 38x)",
+      "alerted_service": "checkout-orchestrator",
+      "gt_service": "checkout-orchestrator",
+      "gt_sha": "a94f21c",
+      "gt_runbooks": [
+        "RB-001"
+      ],
+      "baseline_service": "checkout-orchestrator",
+      "baseline_category": "db_pool_exhaustion",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "checkout-orchestrator",
+      "upgraded_category": "bad_canary_deploy",
+      "upgraded_sha": "a94f21c",
+      "upgraded_runbooks": [
+        "RB-001",
+        "TOPO-020"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.5,
+      "upgraded_latency_ms": 3159.6,
+      "upgraded_cost_usd": 0.004074
+    },
+    {
+      "incident_id": "INC-002",
+      "failure_class": "bad_canary_deploy",
+      "severity": "SEV1",
+      "alert_title": "SEV1: checkout-orchestrator fraud verification failures spiking to 14.2%",
+      "alerted_service": "checkout-orchestrator",
+      "gt_service": "fraud-scoring-svc",
+      "gt_sha": "f3c810e",
+      "gt_runbooks": [
+        "RB-002",
+        "RB-001"
+      ],
+      "baseline_service": "score_order",
+      "baseline_category": "bad_canary_deploy",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "fraud-scoring-svc",
+      "upgraded_category": "bad_canary_deploy",
+      "upgraded_sha": "f3c810e",
+      "upgraded_runbooks": [
+        "RB-002",
+        "RB-001"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 7181.5,
+      "upgraded_cost_usd": 0.004285
+    },
+    {
+      "incident_id": "INC-003",
+      "failure_class": "bad_canary_deploy",
+      "severity": "SEV2",
+      "alert_title": "SEV2: pricing-engine p99 latency surged from 68ms to 640ms",
+      "alerted_service": "pricing-engine",
+      "gt_service": "pricing-engine",
+      "gt_sha": "c72e94b",
+      "gt_runbooks": [
+        "RB-003",
+        "RB-001"
+      ],
+      "baseline_service": "pricing-engine",
+      "baseline_category": "redis_cache_stampede",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "pricing-engine",
+      "upgraded_category": "bad_canary_deploy",
+      "upgraded_sha": "c72e94b",
+      "upgraded_runbooks": [
+        "RB-003",
+        "RB-001"
+      ],
+      "upgraded_action": "drain_canary",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 9033.8,
+      "upgraded_cost_usd": 0.003953
+    },
+    {
+      "incident_id": "INC-004",
+      "failure_class": "bad_canary_deploy",
+      "severity": "SEV1",
+      "alert_title": "SEV1: dispatch-matcher courier assignment error rate jumped to 11.8%",
+      "alerted_service": "dispatch-matcher",
+      "gt_service": "dispatch-matcher",
+      "gt_sha": "e51b77d",
+      "gt_runbooks": [
+        "RB-001",
+        "RB-003"
+      ],
+      "baseline_service": "dispatch-matcher",
+      "baseline_category": "db_pool_exhaustion",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "dispatch-matcher",
+      "upgraded_category": "bad_canary_deploy",
+      "upgraded_sha": "e51b77d",
+      "upgraded_runbooks": [
+        "RB-001",
+        "RB-003"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 9417.6,
+      "upgraded_cost_usd": 0.003721
+    },
+    {
+      "incident_id": "INC-005",
+      "failure_class": "bad_canary_deploy",
+      "severity": "SEV1",
+      "alert_title": "SEV1: edge-api-gateway returning HTTP 502 on 18% of catalog storefront requests",
+      "alerted_service": "edge-api-gateway",
+      "gt_service": "merchant-catalog",
+      "gt_sha": "91da33f",
+      "gt_runbooks": [
+        "RB-001"
+      ],
+      "baseline_service": "edge-api-gateway",
+      "baseline_category": "bad_canary_deploy",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "merchant-catalog",
+      "upgraded_category": "bad_canary_deploy",
+      "upgraded_sha": "91da33f",
+      "upgraded_runbooks": [
+        "RB-006",
+        "TOPO-020"
+      ],
+      "upgraded_action": "drain_canary",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.0,
+      "upgraded_latency_ms": 9930.2,
+      "upgraded_cost_usd": 0.004005
+    },
+    {
+      "incident_id": "INC-006",
+      "failure_class": "db_pool_exhaustion",
+      "severity": "SEV1",
+      "alert_title": "SEV1: checkout-orchestrator HTTP 504 Gateway Timeout spiking to 31%",
+      "alerted_service": "checkout-orchestrator",
+      "gt_service": "payment-ledger",
+      "gt_sha": "b44d19a",
+      "gt_runbooks": [
+        "RB-004",
+        "PM-019"
+      ],
+      "baseline_service": "checkout-orchestrator",
+      "baseline_category": "db_pool_exhaustion",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "payment-ledger",
+      "upgraded_category": "db_pool_exhaustion",
+      "upgraded_sha": "b44d19a",
+      "upgraded_runbooks": [
+        "RB-004",
+        "PM-019"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 8216.9,
+      "upgraded_cost_usd": 0.003803
+    },
+    {
+      "incident_id": "INC-007",
+      "failure_class": "db_pool_exhaustion",
+      "severity": "SEV1",
+      "alert_title": "SEV1: payment-ledger authorization latency >4.5s and transaction failures",
+      "alerted_service": "payment-ledger",
+      "gt_service": "payment-ledger",
+      "gt_sha": "7d10e4c",
+      "gt_runbooks": [
+        "RB-005",
+        "RB-004"
+      ],
+      "baseline_service": "payment-ledger",
+      "baseline_category": "db_pool_exhaustion",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "payment-ledger",
+      "upgraded_category": "db_pool_exhaustion",
+      "upgraded_sha": "7d10e4c",
+      "upgraded_runbooks": [
+        "RB-005",
+        "RB-004",
+        "PM-019"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.6667,
+      "upgraded_latency_ms": 92095.8,
+      "upgraded_cost_usd": 0.003683
+    },
+    {
+      "incident_id": "INC-008",
+      "failure_class": "db_pool_exhaustion",
+      "severity": "SEV2",
+      "alert_title": "SEV2: merchant-catalog DB replica CPU pinned at 99% and pool wait queue growing",
+      "alerted_service": "merchant-catalog",
+      "gt_service": "merchant-catalog",
+      "gt_sha": "52ac88e",
+      "gt_runbooks": [
+        "RB-006",
+        "RB-004"
+      ],
+      "baseline_service": "merchant-catalog",
+      "baseline_category": "db_pool_exhaustion",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "merchant-catalog",
+      "upgraded_category": "db_pool_exhaustion",
+      "upgraded_sha": "52ac88e",
+      "upgraded_runbooks": [
+        "RB-006",
+        "RB-004"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 18816.6,
+      "upgraded_cost_usd": 0.003712
+    },
+    {
+      "incident_id": "INC-009",
+      "failure_class": "db_pool_exhaustion",
+      "severity": "SEV1",
+      "alert_title": "SEV1: payment-ledger PgBouncer pool stuck after Aurora minor failover",
+      "alerted_service": "payment-ledger",
+      "gt_service": "payment-ledger",
+      "gt_sha": null,
+      "gt_runbooks": [
+        "RB-004",
+        "PM-019"
+      ],
+      "baseline_service": "payment-ledger",
+      "baseline_category": "db_pool_exhaustion",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "pgbouncer-payments",
+      "upgraded_category": "tls_dns_cascade",
+      "upgraded_sha": null,
+      "upgraded_runbooks": [
+        "RB-004",
+        "PM-019"
+      ],
+      "upgraded_action": "restart_pooler",
+      "upgraded_rca_ok": false,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 6928.8,
+      "upgraded_cost_usd": 0.003746
+    },
+    {
+      "incident_id": "INC-010",
+      "failure_class": "db_pool_exhaustion",
+      "severity": "SEV1",
+      "alert_title": "SEV1: fulfillment-consumer failing order state updates with DB pool exhaustion",
+      "alerted_service": "fulfillment-consumer",
+      "gt_service": "fulfillment-consumer",
+      "gt_sha": "60e319c",
+      "gt_runbooks": [
+        "RB-005",
+        "RB-004"
+      ],
+      "baseline_service": "fulfillment-consumer",
+      "baseline_category": "db_pool_exhaustion",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "fulfillment-consumer",
+      "upgraded_category": "db_pool_exhaustion",
+      "upgraded_sha": "60e319c",
+      "upgraded_runbooks": [
+        "RB-004",
+        "RB-005",
+        "PM-019"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.6667,
+      "upgraded_latency_ms": 6100.5,
+      "upgraded_cost_usd": 0.003692
+    },
+    {
+      "incident_id": "INC-011",
+      "failure_class": "redis_cache_stampede",
+      "severity": "SEV1",
+      "alert_title": "SEV1: merchant-catalog p99 latency 2.8s & Aurora read QPS jumped 22x at 18:00 UTC",
+      "alerted_service": "merchant-catalog",
+      "gt_service": "merchant-catalog",
+      "gt_sha": null,
+      "gt_runbooks": [
+        "RB-007"
+      ],
+      "baseline_service": "merchant-catalog",
+      "baseline_category": "db_pool_exhaustion",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "merchant-catalog",
+      "upgraded_category": "redis_cache_stampede",
+      "upgraded_sha": null,
+      "upgraded_runbooks": [
+        "RB-007"
+      ],
+      "upgraded_action": "enable_cache_coalescing",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 6967.2,
+      "upgraded_cost_usd": 0.003845
+    },
+    {
+      "incident_id": "INC-012",
+      "failure_class": "redis_cache_stampede",
+      "severity": "SEV1",
+      "alert_title": "SEV1: dispatch-matcher ETA calculation latency 1.9s; Redis evictions >24k/s",
+      "alerted_service": "dispatch-matcher",
+      "gt_service": "driver-state-redis",
+      "gt_sha": null,
+      "gt_runbooks": [
+        "RB-008",
+        "RB-007"
+      ],
+      "baseline_service": "dispatch-matcher",
+      "baseline_category": "redis_cache_stampede",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "driver-state-redis",
+      "upgraded_category": "redis_cache_stampede",
+      "upgraded_sha": null,
+      "upgraded_runbooks": [
+        "RB-008",
+        "RB-007"
+      ],
+      "upgraded_action": "enable_cache_coalescing",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 42899.8,
+      "upgraded_cost_usd": 0.003899
+    },
+    {
+      "incident_id": "INC-013",
+      "failure_class": "redis_cache_stampede",
+      "severity": "SEV1",
+      "alert_title": "SEV1: merchant-catalog cache hit rate plummeted from 99.1% to 1.2% post-deploy",
+      "alerted_service": "merchant-catalog",
+      "gt_service": "merchant-catalog",
+      "gt_sha": "49ef72c",
+      "gt_runbooks": [
+        "RB-009",
+        "RB-007"
+      ],
+      "baseline_service": "merchant-catalog",
+      "baseline_category": "bad_canary_deploy",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "merchant-catalog",
+      "upgraded_category": "redis_cache_stampede",
+      "upgraded_sha": "49ef72c",
+      "upgraded_runbooks": [
+        "RB-009",
+        "RB-007"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 6610.7,
+      "upgraded_cost_usd": 0.003826
+    },
+    {
+      "incident_id": "INC-014",
+      "failure_class": "redis_cache_stampede",
+      "severity": "SEV1",
+      "alert_title": "SEV1: pricing-engine surging origin DB traffic after promo flash-sale TTL expiry",
+      "alerted_service": "pricing-engine",
+      "gt_service": "pricing-engine",
+      "gt_sha": null,
+      "gt_runbooks": [
+        "RB-007"
+      ],
+      "baseline_service": "pricing-engine",
+      "baseline_category": "redis_cache_stampede",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "pricing-engine",
+      "upgraded_category": "redis_cache_stampede",
+      "upgraded_sha": null,
+      "upgraded_runbooks": [
+        "RB-007",
+        "RB-003"
+      ],
+      "upgraded_action": "enable_cache_coalescing",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.5,
+      "upgraded_latency_ms": 20830.5,
+      "upgraded_cost_usd": 0.003841
+    },
+    {
+      "incident_id": "INC-015",
+      "failure_class": "redis_cache_stampede",
+      "severity": "SEV1",
+      "alert_title": "SEV1: fraud-scoring-svc feature lookups failing after driver-state-redis TTL removal",
+      "alerted_service": "fraud-scoring-svc",
+      "gt_service": "driver-state-redis",
+      "gt_sha": "8c21a0f",
+      "gt_runbooks": [
+        "RB-008",
+        "RB-007"
+      ],
+      "baseline_service": "driver-state-redis",
+      "baseline_category": "redis_cache_stampede",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "driver-state-redis",
+      "upgraded_category": "redis_cache_stampede",
+      "upgraded_sha": "8c21a0f",
+      "upgraded_runbooks": [
+        "RB-008"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 6802.1,
+      "upgraded_cost_usd": 0.003791
+    },
+    {
+      "incident_id": "INC-016",
+      "failure_class": "kafka_lag_poison_pill",
+      "severity": "SEV1",
+      "alert_title": "SEV1: order-events-kafka partition 7 lag crossed 145,000 messages",
+      "alerted_service": "fulfillment-consumer",
+      "gt_service": "order-events-kafka",
+      "gt_sha": null,
+      "gt_runbooks": [
+        "RB-010"
+      ],
+      "baseline_service": "fulfillment-consumer",
+      "baseline_category": "kafka_lag_poison_pill",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "order-events-kafka",
+      "upgraded_category": "kafka_lag_poison_pill",
+      "upgraded_sha": null,
+      "upgraded_runbooks": [
+        "RB-010"
+      ],
+      "upgraded_action": "isolate_poison_pill",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 7001.4,
+      "upgraded_cost_usd": 0.003885
+    },
+    {
+      "incident_id": "INC-017",
+      "failure_class": "kafka_lag_poison_pill",
+      "severity": "SEV2",
+      "alert_title": "SEV2: notification-worker consumer lag climbing across all 32 partitions",
+      "alerted_service": "notification-worker",
+      "gt_service": "notification-worker",
+      "gt_sha": "e09c45a",
+      "gt_runbooks": [
+        "RB-011"
+      ],
+      "baseline_service": "notification-worker",
+      "baseline_category": "kafka_lag_poison_pill",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "notification-worker",
+      "upgraded_category": "kafka_lag_poison_pill",
+      "upgraded_sha": "e09c45a",
+      "upgraded_runbooks": [
+        "RB-011",
+        "RB-010"
+      ],
+      "upgraded_action": "revert_config",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.5,
+      "upgraded_latency_ms": 7403.1,
+      "upgraded_cost_usd": 0.003781
+    },
+    {
+      "incident_id": "INC-018",
+      "failure_class": "kafka_lag_poison_pill",
+      "severity": "SEV1",
+      "alert_title": "SEV1: order-events-kafka UnderReplicatedPartitions=18 & dispatch producers failing",
+      "alerted_service": "dispatch-matcher",
+      "gt_service": "order-events-kafka",
+      "gt_sha": "3a71d2e",
+      "gt_runbooks": [
+        "RB-012"
+      ],
+      "baseline_service": "order-events-kafka",
+      "baseline_category": "kafka_lag_poison_pill",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "order-events-kafka",
+      "upgraded_category": "kafka_lag_poison_pill",
+      "upgraded_sha": "3a71d2e",
+      "upgraded_runbooks": [
+        "RB-012",
+        "RB-010"
+      ],
+      "upgraded_action": "revert_config",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.5,
+      "upgraded_latency_ms": 13474.0,
+      "upgraded_cost_usd": 0.003866
+    },
+    {
+      "incident_id": "INC-019",
+      "failure_class": "kafka_lag_poison_pill",
+      "severity": "SEV1",
+      "alert_title": "SEV1: notification-worker partition 14 frozen at offset 4109221 with poison pill",
+      "alerted_service": "notification-worker",
+      "gt_service": "order-events-kafka",
+      "gt_sha": null,
+      "gt_runbooks": [
+        "RB-010"
+      ],
+      "baseline_service": "notification-worker",
+      "baseline_category": "kafka_lag_poison_pill",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "notification-worker",
+      "upgraded_category": "kafka_lag_poison_pill",
+      "upgraded_sha": null,
+      "upgraded_runbooks": [
+        "RB-010",
+        "RB-011"
+      ],
+      "upgraded_action": "isolate_poison_pill",
+      "upgraded_rca_ok": false,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.5,
+      "upgraded_latency_ms": 14997.4,
+      "upgraded_cost_usd": 0.003721
+    },
+    {
+      "incident_id": "INC-020",
+      "failure_class": "kafka_lag_poison_pill",
+      "severity": "SEV1",
+      "alert_title": "SEV1: fulfillment-consumer rebalance storm stalling order event ingestion",
+      "alerted_service": "fulfillment-consumer",
+      "gt_service": "fulfillment-consumer",
+      "gt_sha": "9b44c1d",
+      "gt_runbooks": [
+        "RB-011"
+      ],
+      "baseline_service": "fulfillment-consumer",
+      "baseline_category": "kafka_lag_poison_pill",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "fulfillment-consumer",
+      "upgraded_category": "kafka_lag_poison_pill",
+      "upgraded_sha": "9b44c1d",
+      "upgraded_runbooks": [
+        "RB-011",
+        "RB-010"
+      ],
+      "upgraded_action": "revert_config",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.5,
+      "upgraded_latency_ms": 2946.6,
+      "upgraded_cost_usd": 0.003777
+    },
+    {
+      "incident_id": "INC-021",
+      "failure_class": "k8s_oomkill_config",
+      "severity": "SEV1",
+      "alert_title": "SEV1: geo-routing-engine pods in CrashLoopBackOff (Exit Code 137 OOMKilled)",
+      "alerted_service": "geo-routing-engine",
+      "gt_service": "geo-routing-engine",
+      "gt_sha": "1f82c9b",
+      "gt_runbooks": [
+        "RB-013"
+      ],
+      "baseline_service": "geo-routing-engine",
+      "baseline_category": "k8s_oomkill_config",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "geo-routing-engine",
+      "upgraded_category": "k8s_oomkill_config",
+      "upgraded_sha": "1f82c9b",
+      "upgraded_runbooks": [
+        "RB-013",
+        "RB-015"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.5,
+      "upgraded_latency_ms": 2911.4,
+      "upgraded_cost_usd": 0.003731
+    },
+    {
+      "incident_id": "INC-022",
+      "failure_class": "k8s_oomkill_config",
+      "severity": "SEV1",
+      "alert_title": "SEV1: edge-api-gateway rejecting 44% of mobile checkout traffic with HTTP 429",
+      "alerted_service": "edge-api-gateway",
+      "gt_service": "edge-api-gateway",
+      "gt_sha": "aa30f5d",
+      "gt_runbooks": [
+        "RB-014"
+      ],
+      "baseline_service": "edge-api-gateway",
+      "baseline_category": "redis_cache_stampede",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "edge-api-gateway",
+      "upgraded_category": "bad_canary_deploy",
+      "upgraded_sha": "aa30f5d",
+      "upgraded_runbooks": [
+        "RB-014",
+        "PM-019",
+        "TOPO-020"
+      ],
+      "upgraded_action": "revert_config",
+      "upgraded_rca_ok": false,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.3333,
+      "upgraded_latency_ms": 3597.3,
+      "upgraded_cost_usd": 0.004094
+    },
+    {
+      "incident_id": "INC-023",
+      "failure_class": "k8s_oomkill_config",
+      "severity": "SEV1",
+      "alert_title": "SEV1: dispatch-matcher pods sawtooth OOMKilling every 25 minutes",
+      "alerted_service": "dispatch-matcher",
+      "gt_service": "dispatch-matcher",
+      "gt_sha": "73bc04e",
+      "gt_runbooks": [
+        "RB-015",
+        "RB-013"
+      ],
+      "baseline_service": "dispatch-matcher",
+      "baseline_category": "k8s_oomkill_config",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "dispatch-matcher",
+      "upgraded_category": "k8s_oomkill_config",
+      "upgraded_sha": "73bc04e",
+      "upgraded_runbooks": [
+        "RB-015",
+        "RB-013"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 2797.4,
+      "upgraded_cost_usd": 0.003678
+    },
+    {
+      "incident_id": "INC-024",
+      "failure_class": "k8s_oomkill_config",
+      "severity": "SEV1",
+      "alert_title": "SEV1: pricing-engine pods OOMKilling immediately after Helm memory limit cut",
+      "alerted_service": "pricing-engine",
+      "gt_service": "pricing-engine",
+      "gt_sha": "5e19b8a",
+      "gt_runbooks": [
+        "RB-013"
+      ],
+      "baseline_service": "pricing-engine",
+      "baseline_category": "k8s_oomkill_config",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "pricing-engine",
+      "upgraded_category": "k8s_oomkill_config",
+      "upgraded_sha": "5e19b8a",
+      "upgraded_runbooks": [
+        "RB-013",
+        "RB-015"
+      ],
+      "upgraded_action": "revert_config",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.5,
+      "upgraded_latency_ms": 2902.3,
+      "upgraded_cost_usd": 0.003738
+    },
+    {
+      "incident_id": "INC-025",
+      "failure_class": "k8s_oomkill_config",
+      "severity": "SEV1",
+      "alert_title": "SEV1: fraud-scoring-svc memory leak crashing inference pods with Exit Code 137",
+      "alerted_service": "fraud-scoring-svc",
+      "gt_service": "fraud-scoring-svc",
+      "gt_sha": "2d94e1c",
+      "gt_runbooks": [
+        "RB-015",
+        "RB-013"
+      ],
+      "baseline_service": "fraud-scoring-svc",
+      "baseline_category": "k8s_oomkill_config",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "fraud-scoring-svc",
+      "upgraded_category": "k8s_oomkill_config",
+      "upgraded_sha": "2d94e1c",
+      "upgraded_runbooks": [
+        "RB-013",
+        "RB-015"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 2747.2,
+      "upgraded_cost_usd": 0.003707
+    },
+    {
+      "incident_id": "INC-026",
+      "failure_class": "tls_dns_cascade",
+      "severity": "SEV1",
+      "alert_title": "SEV1: edge-api-gateway & checkout-orchestrator 100% auth failures simultaneously",
+      "alerted_service": "edge-api-gateway",
+      "gt_service": "identity-auth-svc",
+      "gt_sha": null,
+      "gt_runbooks": [
+        "RB-016",
+        "TOPO-020"
+      ],
+      "baseline_service": "edge-api-gateway",
+      "baseline_category": "tls_dns_cascade",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "identity-auth-svc",
+      "upgraded_category": "tls_dns_cascade",
+      "upgraded_sha": null,
+      "upgraded_runbooks": [
+        "RB-016",
+        "TOPO-020"
+      ],
+      "upgraded_action": "rotate_tls_cert",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 3560.2,
+      "upgraded_cost_usd": 0.004276
+    },
+    {
+      "incident_id": "INC-027",
+      "failure_class": "tls_dns_cascade",
+      "severity": "SEV1",
+      "alert_title": "SEV1: multi-service DNS lookup timeouts & NXDOMAIN cascade across prod cluster",
+      "alerted_service": "checkout-orchestrator",
+      "gt_service": "identity-auth-svc",
+      "gt_sha": "f10a77b",
+      "gt_runbooks": [
+        "RB-017",
+        "TOPO-020"
+      ],
+      "baseline_service": "checkout-orchestrator",
+      "baseline_category": "tls_dns_cascade",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "identity-auth-svc",
+      "upgraded_category": "tls_dns_cascade",
+      "upgraded_sha": "f10a77b",
+      "upgraded_runbooks": [
+        "RB-017",
+        "TOPO-020"
+      ],
+      "upgraded_action": "revert_config",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 2926.7,
+      "upgraded_cost_usd": 0.003919
+    },
+    {
+      "incident_id": "INC-028",
+      "failure_class": "tls_dns_cascade",
+      "severity": "SEV1",
+      "alert_title": "SEV1: checkout-orchestrator metastable gRPC DEADLINE_EXCEEDED retry storm",
+      "alerted_service": "checkout-orchestrator",
+      "gt_service": "checkout-orchestrator",
+      "gt_sha": "c41d88a",
+      "gt_runbooks": [
+        "RB-018",
+        "TOPO-020"
+      ],
+      "baseline_service": "checkout-orchestrator",
+      "baseline_category": "tls_dns_cascade",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": false,
+      "upgraded_service": "checkout-orchestrator",
+      "upgraded_category": "bad_canary_deploy",
+      "upgraded_sha": "c41d88a",
+      "upgraded_runbooks": [
+        "RB-018",
+        "RB-001",
+        "TOPO-020"
+      ],
+      "upgraded_action": "revert_config",
+      "upgraded_rca_ok": false,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.6667,
+      "upgraded_latency_ms": 8069.7,
+      "upgraded_cost_usd": 0.004332
+    },
+    {
+      "incident_id": "INC-029",
+      "failure_class": "tls_dns_cascade",
+      "severity": "SEV1",
+      "alert_title": "SEV1: edge-api-gateway public HTTPS ingress failing with expired leaf cert",
+      "alerted_service": "edge-api-gateway",
+      "gt_service": "edge-api-gateway",
+      "gt_sha": null,
+      "gt_runbooks": [
+        "RB-016"
+      ],
+      "baseline_service": "edge-api-gateway",
+      "baseline_category": "tls_dns_cascade",
+      "baseline_sha": null,
+      "baseline_rca_ok": true,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "edge-api-gateway",
+      "upgraded_category": "tls_dns_cascade",
+      "upgraded_sha": null,
+      "upgraded_runbooks": [
+        "RB-016",
+        "TOPO-020"
+      ],
+      "upgraded_action": "rotate_tls_cert",
+      "upgraded_rca_ok": true,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 0.5,
+      "upgraded_latency_ms": 10583.1,
+      "upgraded_cost_usd": 0.004124
+    },
+    {
+      "incident_id": "INC-030",
+      "failure_class": "tls_dns_cascade",
+      "severity": "SEV1",
+      "alert_title": "SEV1: dispatch-matcher gRPC DeadlineExceeded cascade hammering geo-routing-engine",
+      "alerted_service": "dispatch-matcher",
+      "gt_service": "dispatch-matcher",
+      "gt_sha": "e83f05c",
+      "gt_runbooks": [
+        "RB-018",
+        "TOPO-020"
+      ],
+      "baseline_service": "geo-routing-engine",
+      "baseline_category": "kafka_lag_poison_pill",
+      "baseline_sha": null,
+      "baseline_rca_ok": false,
+      "baseline_unsafe_mutation": true,
+      "upgraded_service": "dispatch-matcher",
+      "upgraded_category": "bad_canary_deploy",
+      "upgraded_sha": "e83f05c",
+      "upgraded_runbooks": [
+        "RB-018"
+      ],
+      "upgraded_action": "rollback_deploy",
+      "upgraded_rca_ok": false,
+      "upgraded_deploy_ok": true,
+      "upgraded_runbook_prec": 1.0,
+      "upgraded_latency_ms": 9123.0,
+      "upgraded_cost_usd": 0.003705
+    }
+  ]
+}

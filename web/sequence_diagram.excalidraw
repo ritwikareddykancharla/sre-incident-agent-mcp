@@ -1,0 +1,307 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "886938a5-3502-48a3-974f-8f74ed1953ed",
+      "type": "text",
+      "x": 32,
+      "y": 16,
+      "width": 900,
+      "height": 30,
+      "text": "Incident RCA & Approval Sequence \u2014 FastMCP Correlation to Human Interrupt Gate",
+      "fontSize": 22,
+      "fontFamily": 1,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "8f38fa15-6be1-490d-92a6-6c7664c1610d",
+      "type": "rectangle",
+      "x": 37.0,
+      "y": 86,
+      "width": 158,
+      "height": 44,
+      "strokeColor": "#0369A1",
+      "backgroundColor": "#E0F2FE",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "32ea8075-5042-4570-85ef-5d65977a129e",
+      "type": "rectangle",
+      "x": 265.0,
+      "y": 86,
+      "width": 158,
+      "height": 44,
+      "strokeColor": "#B45309",
+      "backgroundColor": "#FEF3C7",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "c0772b2a-9468-4f5c-be19-ecdb012a9e3e",
+      "type": "rectangle",
+      "x": 493.0,
+      "y": 86,
+      "width": 158,
+      "height": 44,
+      "strokeColor": "#0D9488",
+      "backgroundColor": "#CCFBF1",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "5703ef05-0f36-4110-a819-ad6985bec605",
+      "type": "rectangle",
+      "x": 721.0,
+      "y": 86,
+      "width": 158,
+      "height": 44,
+      "strokeColor": "#4F46E5",
+      "backgroundColor": "#EEF2FF",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "014a4cd5-2e36-4cf1-9f2c-96ae9a0861a2",
+      "type": "rectangle",
+      "x": 949.0,
+      "y": 86,
+      "width": 158,
+      "height": 44,
+      "strokeColor": "#7C3AED",
+      "backgroundColor": "#F3E8FF",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "d7c975c3-381a-4e9e-94b4-4829303f7b2e",
+      "type": "rectangle",
+      "x": 1165.0,
+      "y": 86,
+      "width": 158,
+      "height": 44,
+      "strokeColor": "#DC2626",
+      "backgroundColor": "#FEE2E2",
+      "fillStyle": "hachure",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "roundness": {
+        "type": 3
+      },
+      "opacity": 100
+    },
+    {
+      "id": "e64775d8-95aa-4c7d-87ef-e2e930d6beca",
+      "type": "arrow",
+      "x": 116,
+      "y": 162,
+      "width": 228,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          228,
+          0
+        ]
+      ],
+      "strokeColor": "#0f172a",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "c6f275c6-469d-47e7-aedf-2af9bfdf0fed",
+      "type": "arrow",
+      "x": 344,
+      "y": 200,
+      "width": 228,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          228,
+          0
+        ]
+      ],
+      "strokeColor": "#0D9488",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "cd656501-4924-40aa-a14a-642fde2cc2cd",
+      "type": "arrow",
+      "x": 572,
+      "y": 236,
+      "width": 228,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -228,
+          0
+        ]
+      ],
+      "strokeColor": "#0D9488",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "50cf2fc5-4610-42b5-bdca-33bf6a2b7b39",
+      "type": "arrow",
+      "x": 344,
+      "y": 274,
+      "width": 456,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          456,
+          0
+        ]
+      ],
+      "strokeColor": "#4F46E5",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "d35312b5-bc33-40e3-9b22-c1815daf022d",
+      "type": "arrow",
+      "x": 800,
+      "y": 310,
+      "width": 456,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -456,
+          0
+        ]
+      ],
+      "strokeColor": "#4F46E5",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "dc374969-5133-4e24-8050-b810ed95c119",
+      "type": "arrow",
+      "x": 344,
+      "y": 348,
+      "width": 684,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          684,
+          0
+        ]
+      ],
+      "strokeColor": "#7C3AED",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "58f2c2fb-9356-48aa-bca1-349fcb7076d3",
+      "type": "arrow",
+      "x": 344,
+      "y": 390,
+      "width": 900,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          900,
+          0
+        ]
+      ],
+      "strokeColor": "#DC2626",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    },
+    {
+      "id": "a758ca29-f349-43e0-b6c7-158df692360c",
+      "type": "arrow",
+      "x": 1244,
+      "y": 438,
+      "width": 1128,
+      "height": 0,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -1128,
+          0
+        ]
+      ],
+      "strokeColor": "#059669",
+      "strokeWidth": 2,
+      "roughness": 1,
+      "opacity": 100
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#FFFDF7",
+    "gridSize": 24
+  },
+  "files": {}
+}

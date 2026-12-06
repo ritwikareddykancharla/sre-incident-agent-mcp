@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: sre
+      POSTGRES_PASSWORD: sre_local_password
+      POSTGRES_DB: sre_kb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sre -d sre_kb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  sre-agent-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      AWS_REGION: ${AWS_REGION:-us-west-2}
+      USE_LIVE_BEDROCK: ${USE_LIVE_BEDROCK:-0}
+      DATABASE_URL: postgresql://sre:sre_local_password@postgres:5432/sre_kb
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
