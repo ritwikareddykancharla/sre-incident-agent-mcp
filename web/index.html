@@ -305,10 +305,14 @@
         <span class="eyebrow">SRE Reliability Blueprint · FastMCP + LangGraph + pgvector</span>
         <span class="runtime-pill" id="runtime-pill"><span class="pulse-dot"></span> AWS CloudFront + Lambda · Live Bedrock Evaluated</span>
       </div>
-      <h1>Autonomous SRE incident triage grounded in runbooks and gated by humans.</h1>
-      <p class="hero-sub">
-        Correlates service metrics, error logs, deployment diffs, and operational runbooks over read-only MCP tools to isolate root causes in seconds. Never touches production on its own—every rollback or config revert pauses for explicit on-call approval.
-      </p>
+      <h1 style="max-width:28ch;">Autonomous SRE Incident Agent &amp; Runbook MCP Server</h1>
+      <p class="hero-sub" style="margin-bottom:1rem;">Most incident chatbots guess root causes from a single error log without checking what actually shipped in the last deploy—or worse, suggest blind restarts that break production further.</p>
+      <div class="deadpan-brief card" style="margin-bottom:1.25rem;padding:1.25rem 1.4rem;border-left:5px solid var(--accent);">
+        <p style="font-size:0.95rem;font-weight:700;color:var(--ink);margin-bottom:0.65rem;">Built a deploy-aware SRE investigation agent (LangGraph, FastMCP, PostgreSQL + pgvector, AWS Bedrock, OpenTelemetry) grounded in telemetry, git changelogs, and operational runbooks:</p>
+        <ul style="margin:0 0 0.9rem 1.25rem;font-size:0.92rem;color:var(--ink-muted);line-height:1.6;"><li style="margin-bottom:0.42rem;"><strong>Read-only FastMCP telemetry & deploy tools:</strong> Correlates service latency/error metrics, structured error logs, recent git commits, and service dependency topology behind typed read-only MCP tools.</li><li style="margin-bottom:0.42rem;"><strong>Domain runbook knowledge base (pgvector + RRF):</strong> Embeds 20 SRE runbooks and postmortems with Amazon Titan Embeddings V2 and retrieves exact mitigation procedures via hybrid cosine + BM25 Reciprocal Rank Fusion.</li><li style="margin-bottom:0.42rem;"><strong>Human-gated remediation boundary:</strong> Investigation nodes raise ToolWriteGateError on direct prod writes; every rollback or scale plan pauses at LangGraph interrupt() until an on-call engineer approves via Command(resume).</li><li style="margin-bottom:0.42rem;"><strong>Structured Pydantic RCA & CI evals:</strong> Outputs root cause, offending service, culprit 7-char deploy SHA, cited runbook IDs, and dry-run rollback command—verified across 30 seeded incidents.</li></ul>
+        <p style="font-size:0.88rem;font-weight:700;color:var(--ink);margin-bottom:0.4rem;">Measured live across 30 multi-signal production incidents on AWS Bedrock (alert-only baseline vs. FastMCP + Runbook KB):</p>
+        <ul style="margin:0 0 0 1.25rem;font-size:0.9rem;color:var(--ink);line-height:1.58;"><li style="margin-bottom:0.25rem;">Root-cause accuracy: <strong>50.0% → 83.3% (+33.3 pp)</strong> (offending service ID: <strong>70.0% → 93.3%</strong>)</li><li style="margin-bottom:0.25rem;">Culprit deploy SHA identification: <strong>26.7% → 100.0% (+73.3 pp)</strong>; runbook hit rate: <strong>96.7% (29/30)</strong></li><li style="margin-bottom:0.25rem;">Unsafe autonomous production mutations: <strong>29/30 → 0/30</strong> (100% gated for human approval; $0.00387 avg cost/incident)</li></ul>
+      </div>
       <div class="hero-actions">
         <a class="btn btn-amber" href="#workbench">Investigate a SEV1 Incident</a>
         <a class="btn btn-slate" href="#benchmark">Inspect 30-Incident Live Eval</a>
